@@ -191,7 +191,7 @@ def record_action(kind):
             "conclusion": conclusion,
             "evidence": {
                 "reconcile": "evidence/reconcile-g1.json",
-                "smoke": "evidence/smoke-g2.json",
+                "smoke": "evidence/smoke-g2.json" if kind == "happy" else "evidence/smoke-rollback-fail.json",
                 "observe": "evidence/observe-g3.json",
                 "postdeploy": "evidence/postdeploy.json",
                 "rollback_verify": "evidence/rollback-verify.json",
@@ -274,12 +274,14 @@ def rollback_steps():
             item = dict(item)
             item["expect"] = "fail"
             item["title"] = "六条冒烟用例（本场景注入知识库检索失败以触发 G2）"
-            item["commands"] = [("runner", ["scripts/smoke_test.py", "--base-url", PROD_URL, "--repeat", "3", "--fail-case", "knowledge_search", "--out", "evidence/smoke-g2.json"])]
+            item["commands"] = [("runner", ["scripts/smoke_test.py", "--base-url", PROD_URL, "--repeat", "3", "--fail-case", "knowledge_search", "--out", "evidence/smoke-rollback-fail.json"])]
+            item["evidence"] = "evidence/smoke-rollback-fail.json"
         if item["id"] == "G2":
             item = dict(item)
             item["expect"] = "fail"
             item["title"] = "G2 冒烟与部署自检 Go/No-Go（本场景判为 No-Go）"
-            item["verify"] = verdict("evidence/smoke-g2.json", "FAIL")
+            item["verify"] = verdict("evidence/smoke-rollback-fail.json", "FAIL")
+            item["evidence"] = "evidence/smoke-rollback-fail.json"
         if item["id"] in ("S12", "S13", "G3", "S14", "S15"):
             continue
         patched.append(item)

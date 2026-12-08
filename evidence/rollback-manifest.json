@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-08T05:29:21+00:00",
+  "built_at": "2026-12-08T05:49:51+00:00",
   "pack_dir": "rollback-pack",
   "prev_image": "v0.9.3",
   "prev_revision": "0001_initial",
@@ -16,7 +16,7 @@
     },
     {
       "path": "rollback-pack/db_snapshot.json",
-      "sha256": "faa38ee3263be53a1e560a81f720afb168ac99e9ef619dd05cd305054a65d773",
+      "sha256": "ddbbb1a7b44a0d068a248b21e8a24d801e5505ec669c6ee37ec1df39948fc3bf",
       "bytes": 316
     }
   ],

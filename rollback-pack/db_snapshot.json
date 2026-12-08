@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-08T05:29:21+00:00",
+  "captured_at": "2026-12-08T05:49:51+00:00",
   "database": "postgresql+psycopg://postgres:***@db:5432/claw2918_prod",
   "alembic_revision": "0001_initial",
   "tables": {

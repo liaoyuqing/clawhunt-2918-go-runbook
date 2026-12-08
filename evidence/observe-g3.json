@@ -1,7 +1,7 @@
 {
   "base_url": "http://gateway:8000",
-  "started_at": "2026-12-08T05:25:35+00:00",
-  "finished_at": "2026-12-08T05:26:06+00:00",
+  "started_at": "2026-12-08T05:48:35+00:00",
+  "finished_at": "2026-12-08T05:49:06+00:00",
   "minutes": 0.5,
   "interval_seconds": 2.0,
   "samples": 15,
@@ -10,8 +10,8 @@
   "gateway_5xx": 0,
   "probe_5xx": 0,
   "five_xx_rate": 0.0,
-  "p95_ms": 35.3,
-  "p99_ms": 48.5,
+  "p95_ms": 32.8,
+  "p99_ms": 37.2,
   "funnel": {
     "login": 1.0,
     "member": 1.0,
@@ -36,13 +36,13 @@
     },
     {
       "id": "p95_ms",
-      "value": 35.3,
+      "value": 32.8,
       "threshold": 800,
       "ok": true
     },
     {
       "id": "p99_ms",
-      "value": 48.5,
+      "value": 37.2,
       "threshold": 1500,
       "ok": true
     },

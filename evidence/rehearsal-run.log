@@ -2359,3 +2359,968 @@ $ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/smok
   
 $ record rollback  rc=0  0.0s
   stdout: evidence/switch-record-rollback.json
+
+===== happy 演练命令日志 @ 2026-12-08 13:49:11 =====
+$ docker compose -f rehearsal\docker-compose.yml down -v --remove-orphans  rc=0  2.82s
+  stderr:  Container claw2918-gateway-1 Stopping 
+   Container claw2918-gateway-1 Stopped 
+   Container claw2918-gateway-1 Removing 
+   Container claw2918-gateway-1 Removed 
+   Container claw2918-app-prod-1 Stopping 
+   Container claw2918-app-trial-1 Stopping 
+   Container claw2918-app-trial-1 Stopped 
+   Container claw2918-app-trial-1 Removing 
+   Container claw2918-app-trial-1 Removed 
+   Container claw2918-app-prod-1 Stopped 
+   Container claw2918-app-prod-1 Removing 
+   Container claw2918-app-prod-1 Removed 
+   Container claw2918-redis-1 Stopping 
+   Container claw2918-db-1 Stopping 
+   Container claw2918-redis-1 Stopped 
+   Container claw2918-redis-1 Removing 
+   Container claw2918-redis-1 Removed 
+   Container claw2918-db-1 Stopped 
+   Container claw2918-db-1 Removing 
+   Container claw2918-db-1 Removed 
+   Network claw2918_default Removing 
+   Volume claw2918_pgdata Removing 
+   Volume claw2918_pgdata Removed 
+   Network claw2918_default Removed 
+  
+$ docker compose -f rehearsal\docker-compose.yml up -d db redis  rc=0  1.3s
+  stderr:  Volume claw2918_pgdata Creating 
+   Network claw2918_default Creating 
+   Volume claw2918_pgdata Created 
+   Network claw2918_default Created 
+   Container claw2918-redis-1 Creating 
+   Container claw2918-db-1 Creating 
+   Container claw2918-db-1 Created 
+   Container claw2918-redis-1 Created 
+   Container claw2918-redis-1 Starting 
+   Container claw2918-db-1 Starting 
+   Container claw2918-redis-1 Started 
+   Container claw2918-db-1 Started 
+  
+$ docker compose -f rehearsal\docker-compose.yml ps --format json  rc=0  0.56s
+  stdout: bels":"com.docker.compose.config-hash=76acdb50d3082268dbaf3185e55cc0b7189a62ce982e5674a03acd1fb3692dec,com.docker.compose.depends_on=,com.docker.compose.image=sha256:a2c8f9d7c49c74ebd2945e3798c71606545c5f0d90d03e9ec4a2bb8d4f56df36,com.docker.compose.project.config_files=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal\\docker-compose.yml,com.docker.compose.service=redis,desktop.docker.io/ports/6379/tcp=:26379,com.docker.compose.container-number=1,com.docker.compose.oneoff=False,com.docker.compose.project=claw2918,com.docker.compose.project.working_dir=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal,com.docker.compose.version=5.8.1,desktop.docker.io/ports.scheme=v2","LocalVolumes":"1","Mounts":"5a60b27552a24d…","Name":"claw2918-redis-1","Names":"claw2918-redis-1","Networks":"claw2918_default","Ports":"0.0.0.0:26379-\u003e6379/tcp, [::]:26379-\u003e6379/tcp","Project":"claw2918","Publishers":[{"URL":"0.0.0.0","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"},{"URL":"::","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"}],"RunningFor":"1 second ago","Service":"redis","Size":"0B","State":"running","Status":"Up Less than a second (health: starting)"}
+  
+$ docker compose -f rehearsal\docker-compose.yml ps --format json  rc=0  0.46s
+  stdout: s:7.2-alpine","Labels":"com.docker.compose.config-hash=76acdb50d3082268dbaf3185e55cc0b7189a62ce982e5674a03acd1fb3692dec,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.project.config_files=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal\\docker-compose.yml,com.docker.compose.service=redis,com.docker.compose.version=5.8.1,desktop.docker.io/ports/6379/tcp=:26379,com.docker.compose.image=sha256:a2c8f9d7c49c74ebd2945e3798c71606545c5f0d90d03e9ec4a2bb8d4f56df36,com.docker.compose.oneoff=False,com.docker.compose.project=claw2918,com.docker.compose.project.working_dir=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal,desktop.docker.io/ports.scheme=v2","LocalVolumes":"1","Mounts":"5a60b27552a24d…","Name":"claw2918-redis-1","Names":"claw2918-redis-1","Networks":"claw2918_default","Ports":"0.0.0.0:26379-\u003e6379/tcp, [::]:26379-\u003e6379/tcp","Project":"claw2918","Publishers":[{"URL":"0.0.0.0","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"},{"URL":"::","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"}],"RunningFor":"5 seconds ago","Service":"redis","Size":"0B","State":"running","Status":"Up 5 seconds (healthy)"}
+  
+$ docker compose -f rehearsal\docker-compose.yml ps --format json  rc=0  0.43s
+  stdout: :7.2-alpine","Labels":"com.docker.compose.service=redis,com.docker.compose.version=5.8.1,com.docker.compose.config-hash=76acdb50d3082268dbaf3185e55cc0b7189a62ce982e5674a03acd1fb3692dec,com.docker.compose.depends_on=,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/6379/tcp=:26379,com.docker.compose.container-number=1,com.docker.compose.image=sha256:a2c8f9d7c49c74ebd2945e3798c71606545c5f0d90d03e9ec4a2bb8d4f56df36,com.docker.compose.oneoff=False,com.docker.compose.project=claw2918,com.docker.compose.project.config_files=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal\\docker-compose.yml,com.docker.compose.project.working_dir=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal","LocalVolumes":"1","Mounts":"5a60b27552a24d…","Name":"claw2918-redis-1","Names":"claw2918-redis-1","Networks":"claw2918_default","Ports":"0.0.0.0:26379-\u003e6379/tcp, [::]:26379-\u003e6379/tcp","Project":"claw2918","Publishers":[{"URL":"0.0.0.0","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"},{"URL":"::","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"}],"RunningFor":"10 seconds ago","Service":"redis","Size":"0B","State":"running","Status":"Up 9 seconds (healthy)"}
+  
+$ docker compose -f rehearsal\docker-compose.yml build app-trial  rc=0  1.99s
+  stdout: ONE 0.0s
+  
+  #7 [4/7] RUN if [ -n "" ]; then pip install --no-cache-dir -i "" -r requirements.txt; else pip install --no-cache-dir -r requirements.txt; fi
+  #7 CACHED
+  
+  #8 [5/7] COPY app ./app
+  #8 CACHED
+  
+  #9 [2/7] WORKDIR /app
+  #9 CACHED
+  
+  #10 [3/7] COPY requirements.txt ./
+  #10 CACHED
+  
+  #11 [6/7] COPY alembic.ini ./
+  #11 CACHED
+  
+  #12 [7/7] COPY migrations ./migrations
+  #12 CACHED
+  
+  #13 exporting to image
+  #13 exporting layers done
+  #13 exporting manifest sha256:f9b7ca1e8103a8cb0ac9ee6b91ab7a90a59ed61897cf3a3e199d2ef5a667ce6d done
+  #13 exporting config sha256:6e255ad3c541b9a9ccfd10be2d44d0deaf4770a745992e7f1c46afd0b745978d done
+  #13 exporting attestation manifest sha256:e1f6ca804f46295814936103f505ce9575694d97b92f3d35a0a3ce1d0cd1f401 0.0s done
+  #13 exporting manifest list sha256:9d916f8dbcb0855d509206e9cc49311e3378d8297ad57aa90d6424cf3ab95347
+  #13 exporting manifest list sha256:9d916f8dbcb0855d509206e9cc49311e3378d8297ad57aa90d6424cf3ab95347 0.0s done
+  #13 naming to docker.io/library/claw2918-app:v1.0.0 done
+  #13 unpacking to docker.io/library/claw2918-app:v1.0.0 done
+  #13 DONE 0.1s
+  
+  #14 resolving provenance for metadata file
+  #14 DONE 0.0s
+  
+  stderr:  Image claw2918-app:v1.0.0 Building 
+   Image claw2918-app:v1.0.0 Built 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T --entrypoint alembic runner -c rehearsal/alembic.ini -x env=trial upgrade head  rc=0  2.64s
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-902320238f12 Creating 
+   Container claw2918-runner-run-902320238f12 Created 
+  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+  INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, 初始业务表（与统一技术约定一致：UUID 主键、org_id/site_id、软删除、金额分）。
+  INFO  [alembic.runtime.migration] Running upgrade 0001_initial -> 0002_feature_flags, 发布新增：功能开关表（feature_flags）。
+  INFO  [alembic.runtime.migration] Running upgrade 0002_feature_flags -> 0003_switch_events, 发布新增：切换事件审计表与报名查询索引。
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T --entrypoint alembic runner -c rehearsal/alembic.ini -x env=prod upgrade 0001_initial  rc=0  2.68s
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-49c58246773b Creating 
+   Container claw2918-runner-run-49c58246773b Created 
+  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+  INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, 初始业务表（与统一技术约定一致：UUID 主键、org_id/site_id、软删除、金额分）。
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/seed_trial.py  rc=0  2.7s
+  stdout: {
+    "database": "postgresql+psycopg://postgres:***@db:5432/claw2918_trial",
+    "base_ts": "2026-12-01T09:00:00+08:00",
+    "delta_ts": "2026-12-08T03:05:00+08:00",
+    "watermark": "2026-12-08T03:00:00+08:00",
+    "counts": {
+      "members": 60,
+      "events": 8,
+      "registrations": 46,
+      "opportunities": 30,
+      "kb_documents": 33,
+      "miniapp_sessions": 14
+    }
+  }
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-f1d9a9943065 Creating 
+   Container claw2918-runner-run-f1d9a9943065 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/full_load.py  rc=0  2.94s
+  stdout: users                rows=   6 inserted=   6 updated=  0
+  members              rows=  57 inserted=  57 updated=  0
+  events               rows=   8 inserted=   8 updated=  0
+  registrations        rows=  40 inserted=  40 updated=  0
+  opportunities        rows=  25 inserted=  25 updated=  0
+  kb_documents         rows=  30 inserted=  30 updated=  0
+  miniapp_sessions     rows=  12 inserted=  12 updated=  0
+  {"total_rows": 178, "fk_orphans": {"registrations.event_id->events": 0, "registrations.member_id->members": 0, "opportunities.member_id->members": 0}}
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-0d3f7cf09568 Creating 
+   Container claw2918-runner-run-0d3f7cf09568 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner ops/build_rollback_pack.py  rc=0  2.55s
+  stdout: pack built: rollback-pack files=3 scripts=8 manifest=evidence/rollback-manifest.json
+    rollback-pack/prev_image.txt 7B fb834fd4ad868fd8
+    rollback-pack/prev_revision.txt 13B 8333487313beb4ab
+    rollback-pack/db_snapshot.json 316B 1d00de752a67cd4f
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-8e7f3b584ada Creating 
+   Container claw2918-runner-run-8e7f3b584ada Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml up -d app-trial app-prod gateway  rc=0  1.71s
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-app-prod-1 Creating 
+   Container claw2918-app-trial-1 Creating 
+   Container claw2918-app-trial-1 Created 
+   Container claw2918-app-prod-1 Created 
+   Container claw2918-gateway-1 Creating 
+   Container claw2918-gateway-1 Created 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-app-trial-1 Starting 
+   Container claw2918-app-prod-1 Starting 
+   Container claw2918-app-trial-1 Started 
+   Container claw2918-app-prod-1 Started 
+   Container claw2918-gateway-1 Starting 
+   Container claw2918-gateway-1 Started 
+  
+$ docker compose -f rehearsal\docker-compose.yml ps --format json  rc=0  0.57s
+  stdout: 7.2-alpine","Labels":"com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.project.config_files=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal\\docker-compose.yml,com.docker.compose.service=redis,com.docker.compose.config-hash=76acdb50d3082268dbaf3185e55cc0b7189a62ce982e5674a03acd1fb3692dec,com.docker.compose.image=sha256:a2c8f9d7c49c74ebd2945e3798c71606545c5f0d90d03e9ec4a2bb8d4f56df36,com.docker.compose.oneoff=False,com.docker.compose.project=claw2918,com.docker.compose.project.working_dir=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal,com.docker.compose.version=5.8.1,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/6379/tcp=:26379","LocalVolumes":"1","Mounts":"5a60b27552a24d…","Name":"claw2918-redis-1","Names":"claw2918-redis-1","Networks":"claw2918_default","Ports":"0.0.0.0:26379-\u003e6379/tcp, [::]:26379-\u003e6379/tcp","Project":"claw2918","Publishers":[{"URL":"0.0.0.0","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"},{"URL":"::","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"}],"RunningFor":"27 seconds ago","Service":"redis","Size":"0B","State":"running","Status":"Up 27 seconds (healthy)"}
+  
+$ docker compose -f rehearsal\docker-compose.yml ps --format json  rc=0  0.56s
+  stdout: 7.2-alpine","Labels":"com.docker.compose.project=claw2918,com.docker.compose.project.working_dir=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal,desktop.docker.io/ports/6379/tcp=:26379,com.docker.compose.image=sha256:a2c8f9d7c49c74ebd2945e3798c71606545c5f0d90d03e9ec4a2bb8d4f56df36,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal\\docker-compose.yml,com.docker.compose.service=redis,com.docker.compose.version=5.8.1,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=76acdb50d3082268dbaf3185e55cc0b7189a62ce982e5674a03acd1fb3692dec,com.docker.compose.container-number=1,com.docker.compose.depends_on=","LocalVolumes":"1","Mounts":"5a60b27552a24d…","Name":"claw2918-redis-1","Names":"claw2918-redis-1","Networks":"claw2918_default","Ports":"0.0.0.0:26379-\u003e6379/tcp, [::]:26379-\u003e6379/tcp","Project":"claw2918","Publishers":[{"URL":"0.0.0.0","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"},{"URL":"::","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"}],"RunningFor":"32 seconds ago","Service":"redis","Size":"0B","State":"running","Status":"Up 32 seconds (healthy)"}
+  
+$ docker compose -f rehearsal\docker-compose.yml ps --format json  rc=0  0.46s
+  stdout: 7.2-alpine","Labels":"com.docker.compose.service=redis,desktop.docker.io/ports/6379/tcp=:26379,com.docker.compose.config-hash=76acdb50d3082268dbaf3185e55cc0b7189a62ce982e5674a03acd1fb3692dec,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:a2c8f9d7c49c74ebd2945e3798c71606545c5f0d90d03e9ec4a2bb8d4f56df36,com.docker.compose.oneoff=False,com.docker.compose.project=claw2918,com.docker.compose.version=5.8.1,desktop.docker.io/ports.scheme=v2,com.docker.compose.project.config_files=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal\\docker-compose.yml,com.docker.compose.project.working_dir=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal","LocalVolumes":"1","Mounts":"5a60b27552a24d…","Name":"claw2918-redis-1","Names":"claw2918-redis-1","Networks":"claw2918_default","Ports":"0.0.0.0:26379-\u003e6379/tcp, [::]:26379-\u003e6379/tcp","Project":"claw2918","Publishers":[{"URL":"0.0.0.0","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"},{"URL":"::","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"}],"RunningFor":"36 seconds ago","Service":"redis","Size":"0B","State":"running","Status":"Up 36 seconds (healthy)"}
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner ops/rollcall.py --out evidence/rollcall.json  rc=0  2.67s
+  stdout: [READY] CM       变更单与时间线                  docs/timeline.yaml
+  [READY] RM       生产镜像标签                   healthz=200 tag=v0.9.3
+  [READY] SRE      网关与路由表                   gateway healthz=200
+  [READY] DBA      数据库预检脚本                  scripts/precheck_db.py
+  [READY] BE       回滚包构建脚本                  ops/build_rollback_pack.py
+  [READY] FE       试运行环境版本                  trial tag=v0.9.3
+  [READY] MP       小程序会话服务（探针只读）            stats=200
+  [READY] QA       冒烟脚本与判据                  scripts/smoke_test.py + docs/GO-NOGO.md
+  [READY] COMMS    公告与维护页文案                 docs/COMMUNICATION.md
+  [READY] BIZ      业务验收口径                   docs/GO-NOGO.md 漏斗门槛
+  ready=10/10
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-a92a072235a1 Creating 
+   Container claw2918-runner-run-a92a072235a1 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner ops/verify_rollback_pack.py --pack rollback-pack --out evidence/rollback-verify.json  rc=0  2.73s
+  stdout: [OK] rollback-pack/prev_image.txt expected=fb834fd4ad868fd8 actual=fb834fd4ad868fd8
+  [OK] rollback-pack/prev_revision.txt expected=8333487313beb4ab actual=8333487313beb4ab
+  [OK] rollback-pack/db_snapshot.json expected=1d00de752a67cd4f actual=1d00de752a67cd4f
+  [OK] ops/gateway_cutover.py expected=d320ad9be9fcb68b actual=d320ad9be9fcb68b
+  [OK] ops/freeze.py expected=6c53f1980b5c72d2 actual=6c53f1980b5c72d2
+  [OK] ops/maintenance.py expected=c35788c8b3ea3997 actual=c35788c8b3ea3997
+  [OK] ops/verify_rollback_pack.py expected=68641eb253d47d1f actual=68641eb253d47d1f
+  [OK] scripts/migrate_delta.py expected=356f980dbe682695 actual=356f980dbe682695
+  [OK] scripts/reconcile.py expected=515e6bdc68ef913c actual=515e6bdc68ef913c
+  [OK] scripts/precheck_db.py expected=f441bcc95584d2cc actual=f441bcc95584d2cc
+  [OK] scripts/smoke_test.py expected=1d99f13e9c8cffd9 actual=1d99f13e9c8cffd9
+  failed=0 result=PASS
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-dfb5bb7472f9 Creating 
+   Container claw2918-runner-run-dfb5bb7472f9 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/baseline_snapshot.py --rounds 3 --out evidence/baseline.json  rc=0  3.0s
+  stdout: {"requests": 12, "p95_ms": 26.0, "http_5xx": 0, "queue_backlog": 0, "db_connection_ratio": 0.02}
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-a613eb7552d7 Creating 
+   Container claw2918-runner-run-a613eb7552d7 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner ops/maintenance.py --on --out evidence/maintenance-on.json  rc=0  2.9s
+  stdout: [PASS] anonymous_page code=503
+  [PASS] probe_api code=200
+  action=maintenance_on result=PASS
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-af6372b57940 Creating 
+   Container claw2918-runner-run-af6372b57940 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/precheck_db.py --db trial --out evidence/precheck-db.json  rc=0  2.49s
+  stdout: [PASS] long_transactions: 0 (threshold 0)
+  [PASS] connection_ratio: 0.03 (threshold 0.7)
+  [PASS] replication_lag_seconds: 0.0 (threshold 5)
+  [PASS] lock_waits: 0 (threshold 0)
+  [PASS] table_counts: {'members': 60, 'registrations': 46, 'opportunities': 30} (threshold 0)
+  result=PASS server=16.16 (Debian 16.16-1.pgdg12+1)
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-f172e3bedfa2 Creating 
+   Container claw2918-runner-run-f172e3bedfa2 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner ops/freeze.py --on --env trial --ttl 7200 --out evidence/freeze.json  rc=0  2.53s
+  stdout: write_status=423 wanted=423 health=200 result=PASS
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-1a3021e4c939 Creating 
+   Container claw2918-runner-run-1a3021e4c939 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/migrate_delta.py --out evidence/migrate-delta.json  rc=0  2.96s
+  stdout: users                rows=   0 inserted=   0 updated=  0
+  members              rows=   3 inserted=   3 updated=  0
+  events               rows=   0 inserted=   0 updated=  0
+  registrations        rows=   6 inserted=   6 updated=  0
+  opportunities        rows=   5 inserted=   5 updated=  0
+  kb_documents         rows=   3 inserted=   3 updated=  0
+  miniapp_sessions     rows=   2 inserted=   2 updated=  0
+  elapsed_seconds=0.32 errors=0 fk_orphans={'registrations.event_id->events': 0, 'registrations.member_id->members': 0, 'opportunities.member_id->members': 0}
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-cd904ec19405 Creating 
+   Container claw2918-runner-run-cd904ec19405 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/reconcile.py --strict --out evidence/reconcile-g1.json  rc=0  3.74s
+  stdout: users                count=   6/   6 checksum=same deleted=0/0 max_updated=2026-12-01T01:00:00+00:00 status=OK
+  members              count=  60/  60 checksum=same deleted=3/3 max_updated=2026-12-07T19:05:00+00:00 status=OK
+  events               count=   8/   8 checksum=same deleted=0/0 max_updated=2026-12-01T01:00:00+00:00 status=OK
+  registrations        count=  46/  46 checksum=same deleted=2/2 max_updated=2026-12-07T19:05:00+00:00 status=OK
+  opportunities        count=  30/  30 checksum=same deleted=0/0 max_updated=2026-12-07T19:05:00+00:00 status=OK
+  kb_documents         count=  33/  33 checksum=same deleted=0/0 max_updated=2026-12-07T19:05:00+00:00 status=OK
+  miniapp_sessions     count=  14/  14 checksum=same deleted=0/0 max_updated=2026-12-07T19:05:00+00:00 status=OK
+  fk_orphans={'registrations.event_id->events': 0, 'registrations.member_id->members': 0, 'opportunities.member_id->members': 0}
+  total_diff=0 injected=None result=PASS
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-e1f84bcc06f7 Creating 
+   Container claw2918-runner-run-e1f84bcc06f7 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml up -d --no-deps --force-recreate app-prod  rc=0  8.94s
+  stderr:  Container claw2918-app-prod-1 Recreate 
+   Container claw2918-app-prod-1 Recreated 
+   Container claw2918-app-prod-1 Starting 
+   Container claw2918-app-prod-1 Started 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T --entrypoint alembic runner -c rehearsal/alembic.ini -x env=prod upgrade head  rc=0  3.19s
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-f825115d2163 Creating 
+   Container claw2918-runner-run-f825115d2163 Created 
+  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+  INFO  [alembic.runtime.migration] Running upgrade 0001_initial -> 0002_feature_flags, 发布新增：功能开关表（feature_flags）。
+  INFO  [alembic.runtime.migration] Running upgrade 0002_feature_flags -> 0003_switch_events, 发布新增：切换事件审计表与报名查询索引。
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/postdeploy_check.py --base-url http://app-prod:8000 --expected-tag v1.0.0 --out evidence/postdeploy.json  rc=0  2.88s
+  stdout: [PASS] healthz: status=200 body={'status': 'ok', 'tag': 'v1.0.0', 'role': 'prod', 'db': True, 'redis': True}
+  [PASS] build_tag: tag=v1.0.0 expected=v1.0.0 role=prod
+  [PASS] maintenance_page: status=503 body='<!doctype html><html lang="zh-CN"><head>'
+  [PASS] maintenance_api_isolated: status=503
+  [PASS] fixtures: status=200 member=609851d4-68de-56e0-b57c-5ee096b2ced3
+  [PASS] probe_write: status=201 wanted=(201,)
+  [PASS] counts: status=200 members=57
+  [PASS] alembic_revision: revision=0003_switch_events head=0003_switch_events
+  [PASS] schema_objects: new_tables_present=2
+  result=PASS passed=9/9
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-86ff5a25c135 Creating 
+   Container claw2918-runner-run-86ff5a25c135 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/smoke_test.py --base-url http://app-prod:8000 --repeat 3 --out evidence/smoke-g2.json  rc=0  2.75s
+  stdout: [PASS] login                samples=1 p95=7.6ms token issued; wrong password rejected
+  [PASS] member_profile       samples=3 p95=8.0ms member M-0001 tier=basic phone=138****0001
+  [PASS] event_registration   samples=1 p95=10.8ms registration created fee_cents=39800; seat_count 9 rejected
+  [PASS] opportunity_flow     samples=1 p95=8.9ms lead -> qualified -> proposal; invalid rollback rejected
+  [PASS] knowledge_search     samples=3 p95=7.7ms keyword hits=5; vector hits=3
+  [PASS] miniapp_auth         samples=1 p95=7.7ms openid stable=oi_54408002153ca86db6fad29c
+  passed=6/6 p95=10.8ms 5xx=0 result=PASS
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-b3ce00a71dc6 Creating 
+   Container claw2918-runner-run-b3ce00a71dc6 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner ops/gateway_cutover.py --to prod --weight 100 --out evidence/cutover.json  rc=0  2.58s
+  stdout: route={'prod': 100, 'trial': 0} observed={'prod': 6, 'trial': 0} codes=[200] result=PASS
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-f7550793d301 Creating 
+   Container claw2918-runner-run-f7550793d301 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/observe.py --minutes 0.5 --interval 2 --out evidence/observe-g3.json  rc=0  33.51s
+  stdout: {"samples": 15, "p95_ms": 32.8, "p99_ms": 37.2, "five_xx_rate": 0.0, "result": "PASS"}
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-a51da109670c Creating 
+   Container claw2918-runner-run-a51da109670c Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner ops/maintenance.py --off --out evidence/maintenance-off.json  rc=0  3.55s
+  stdout: [PASS] anonymous_page code=200
+  [PASS] probe_api code=200
+  action=maintenance_off result=PASS
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-84b5db130f75 Creating 
+   Container claw2918-runner-run-84b5db130f75 Created 
+  
+$ record happy  rc=0  0.0s
+  stdout: evidence/switch-record-happy.json
+
+===== rollback 演练命令日志 @ 2026-12-08 13:51:00 =====
+$ docker compose -f rehearsal\docker-compose.yml down -v --remove-orphans  rc=0  3.11s
+  stderr:  Container claw2918-gateway-1 Stopping 
+   Container claw2918-gateway-1 Stopped 
+   Container claw2918-gateway-1 Removing 
+   Container claw2918-gateway-1 Removed 
+   Container claw2918-app-trial-1 Stopping 
+   Container claw2918-app-prod-1 Stopping 
+   Container claw2918-app-trial-1 Stopped 
+   Container claw2918-app-trial-1 Removing 
+   Container claw2918-app-trial-1 Removed 
+   Container claw2918-app-prod-1 Stopped 
+   Container claw2918-app-prod-1 Removing 
+   Container claw2918-app-prod-1 Removed 
+   Container claw2918-db-1 Stopping 
+   Container claw2918-redis-1 Stopping 
+   Container claw2918-redis-1 Stopped 
+   Container claw2918-redis-1 Removing 
+   Container claw2918-redis-1 Removed 
+   Container claw2918-db-1 Stopped 
+   Container claw2918-db-1 Removing 
+   Container claw2918-db-1 Removed 
+   Volume claw2918_pgdata Removing 
+   Network claw2918_default Removing 
+   Volume claw2918_pgdata Removed 
+   Network claw2918_default Removed 
+  
+$ docker compose -f rehearsal\docker-compose.yml up -d db redis  rc=0  1.22s
+  stderr:  Network claw2918_default Creating 
+   Volume claw2918_pgdata Creating 
+   Volume claw2918_pgdata Created 
+   Network claw2918_default Created 
+   Container claw2918-redis-1 Creating 
+   Container claw2918-db-1 Creating 
+   Container claw2918-db-1 Created 
+   Container claw2918-redis-1 Created 
+   Container claw2918-redis-1 Starting 
+   Container claw2918-db-1 Starting 
+   Container claw2918-redis-1 Started 
+   Container claw2918-db-1 Started 
+  
+$ docker compose -f rehearsal\docker-compose.yml ps --format json  rc=0  0.5s
+  stdout: bels":"com.docker.compose.oneoff=False,com.docker.compose.project=claw2918,com.docker.compose.project.config_files=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal\\docker-compose.yml,com.docker.compose.service=redis,com.docker.compose.version=5.8.1,com.docker.compose.depends_on=,com.docker.compose.project.working_dir=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/6379/tcp=:26379,com.docker.compose.config-hash=76acdb50d3082268dbaf3185e55cc0b7189a62ce982e5674a03acd1fb3692dec,com.docker.compose.container-number=1,com.docker.compose.image=sha256:a2c8f9d7c49c74ebd2945e3798c71606545c5f0d90d03e9ec4a2bb8d4f56df36","LocalVolumes":"1","Mounts":"4775f30df32003…","Name":"claw2918-redis-1","Names":"claw2918-redis-1","Networks":"claw2918_default","Ports":"0.0.0.0:26379-\u003e6379/tcp, [::]:26379-\u003e6379/tcp","Project":"claw2918","Publishers":[{"URL":"0.0.0.0","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"},{"URL":"::","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"}],"RunningFor":"1 second ago","Service":"redis","Size":"0B","State":"running","Status":"Up Less than a second (health: starting)"}
+  
+$ docker compose -f rehearsal\docker-compose.yml ps --format json  rc=0  0.56s
+  stdout: s:7.2-alpine","Labels":"desktop.docker.io/ports/6379/tcp=:26379,com.docker.compose.config-hash=76acdb50d3082268dbaf3185e55cc0b7189a62ce982e5674a03acd1fb3692dec,com.docker.compose.container-number=1,com.docker.compose.image=sha256:a2c8f9d7c49c74ebd2945e3798c71606545c5f0d90d03e9ec4a2bb8d4f56df36,com.docker.compose.project.config_files=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal\\docker-compose.yml,com.docker.compose.version=5.8.1,desktop.docker.io/ports.scheme=v2,com.docker.compose.depends_on=,com.docker.compose.oneoff=False,com.docker.compose.project=claw2918,com.docker.compose.project.working_dir=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal,com.docker.compose.service=redis","LocalVolumes":"1","Mounts":"4775f30df32003…","Name":"claw2918-redis-1","Names":"claw2918-redis-1","Networks":"claw2918_default","Ports":"0.0.0.0:26379-\u003e6379/tcp, [::]:26379-\u003e6379/tcp","Project":"claw2918","Publishers":[{"URL":"0.0.0.0","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"},{"URL":"::","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"}],"RunningFor":"5 seconds ago","Service":"redis","Size":"0B","State":"running","Status":"Up 5 seconds (healthy)"}
+  
+$ docker compose -f rehearsal\docker-compose.yml ps --format json  rc=0  0.51s
+  stdout: :7.2-alpine","Labels":"com.docker.compose.version=5.8.1,desktop.docker.io/ports/6379/tcp=:26379,com.docker.compose.container-number=1,com.docker.compose.image=sha256:a2c8f9d7c49c74ebd2945e3798c71606545c5f0d90d03e9ec4a2bb8d4f56df36,com.docker.compose.oneoff=False,com.docker.compose.project=claw2918,com.docker.compose.project.working_dir=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=76acdb50d3082268dbaf3185e55cc0b7189a62ce982e5674a03acd1fb3692dec,com.docker.compose.depends_on=,com.docker.compose.project.config_files=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal\\docker-compose.yml,com.docker.compose.service=redis","LocalVolumes":"1","Mounts":"4775f30df32003…","Name":"claw2918-redis-1","Names":"claw2918-redis-1","Networks":"claw2918_default","Ports":"0.0.0.0:26379-\u003e6379/tcp, [::]:26379-\u003e6379/tcp","Project":"claw2918","Publishers":[{"URL":"0.0.0.0","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"},{"URL":"::","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"}],"RunningFor":"10 seconds ago","Service":"redis","Size":"0B","State":"running","Status":"Up 9 seconds (healthy)"}
+  
+$ docker compose -f rehearsal\docker-compose.yml build app-trial  rc=0  11.15s
+  stdout:   #7 [3/7] COPY requirements.txt ./
+  #7 CACHED
+  
+  #8 [4/7] RUN if [ -n "" ]; then pip install --no-cache-dir -i "" -r requirements.txt; else pip install --no-cache-dir -r requirements.txt; fi
+  #8 CACHED
+  
+  #9 [5/7] COPY app ./app
+  #9 CACHED
+  
+  #10 [2/7] WORKDIR /app
+  #10 CACHED
+  
+  #11 [6/7] COPY alembic.ini ./
+  #11 CACHED
+  
+  #12 [7/7] COPY migrations ./migrations
+  #12 CACHED
+  
+  #13 exporting to image
+  #13 exporting layers done
+  #13 exporting manifest sha256:f9b7ca1e8103a8cb0ac9ee6b91ab7a90a59ed61897cf3a3e199d2ef5a667ce6d done
+  #13 exporting config sha256:6e255ad3c541b9a9ccfd10be2d44d0deaf4770a745992e7f1c46afd0b745978d done
+  #13 exporting attestation manifest sha256:5f2fb98c8cd46b0e408add4b931dc08b9a9759d827560864270c04a7281c43eb
+  #13 exporting attestation manifest sha256:5f2fb98c8cd46b0e408add4b931dc08b9a9759d827560864270c04a7281c43eb 0.0s done
+  #13 exporting manifest list sha256:ccd1cccaa4ea7b590f0419c22022d4993fddc337d06d7b699a67ae81abe583cb 0.0s done
+  #13 naming to docker.io/library/claw2918-app:v1.0.0 done
+  #13 unpacking to docker.io/library/claw2918-app:v1.0.0 0.0s done
+  #13 DONE 0.1s
+  
+  #14 resolving provenance for metadata file
+  #14 DONE 0.0s
+  
+  stderr:  Image claw2918-app:v1.0.0 Building 
+   Image claw2918-app:v1.0.0 Built 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T --entrypoint alembic runner -c rehearsal/alembic.ini -x env=trial upgrade head  rc=0  3.11s
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-2732c7958b0b Creating 
+   Container claw2918-runner-run-2732c7958b0b Created 
+  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+  INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, 初始业务表（与统一技术约定一致：UUID 主键、org_id/site_id、软删除、金额分）。
+  INFO  [alembic.runtime.migration] Running upgrade 0001_initial -> 0002_feature_flags, 发布新增：功能开关表（feature_flags）。
+  INFO  [alembic.runtime.migration] Running upgrade 0002_feature_flags -> 0003_switch_events, 发布新增：切换事件审计表与报名查询索引。
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T --entrypoint alembic runner -c rehearsal/alembic.ini -x env=prod upgrade 0001_initial  rc=0  2.66s
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-6461fd547469 Creating 
+   Container claw2918-runner-run-6461fd547469 Created 
+  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+  INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, 初始业务表（与统一技术约定一致：UUID 主键、org_id/site_id、软删除、金额分）。
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/seed_trial.py  rc=0  2.72s
+  stdout: {
+    "database": "postgresql+psycopg://postgres:***@db:5432/claw2918_trial",
+    "base_ts": "2026-12-01T09:00:00+08:00",
+    "delta_ts": "2026-12-08T03:05:00+08:00",
+    "watermark": "2026-12-08T03:00:00+08:00",
+    "counts": {
+      "members": 60,
+      "events": 8,
+      "registrations": 46,
+      "opportunities": 30,
+      "kb_documents": 33,
+      "miniapp_sessions": 14
+    }
+  }
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-e6415f100f73 Creating 
+   Container claw2918-runner-run-e6415f100f73 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/full_load.py  rc=0  3.25s
+  stdout: users                rows=   6 inserted=   6 updated=  0
+  members              rows=  57 inserted=  57 updated=  0
+  events               rows=   8 inserted=   8 updated=  0
+  registrations        rows=  40 inserted=  40 updated=  0
+  opportunities        rows=  25 inserted=  25 updated=  0
+  kb_documents         rows=  30 inserted=  30 updated=  0
+  miniapp_sessions     rows=  12 inserted=  12 updated=  0
+  {"total_rows": 178, "fk_orphans": {"registrations.event_id->events": 0, "registrations.member_id->members": 0, "opportunities.member_id->members": 0}}
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-cb69459218d7 Creating 
+   Container claw2918-runner-run-cb69459218d7 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner ops/build_rollback_pack.py  rc=0  2.99s
+  stdout: pack built: rollback-pack files=3 scripts=8 manifest=evidence/rollback-manifest.json
+    rollback-pack/prev_image.txt 7B fb834fd4ad868fd8
+    rollback-pack/prev_revision.txt 13B 8333487313beb4ab
+    rollback-pack/db_snapshot.json 316B ddbbb1a7b44a0d06
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-a6e213d5a7d5 Creating 
+   Container claw2918-runner-run-a6e213d5a7d5 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml up -d app-trial app-prod gateway  rc=0  1.71s
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-app-prod-1 Creating 
+   Container claw2918-app-trial-1 Creating 
+   Container claw2918-app-prod-1 Created 
+   Container claw2918-app-trial-1 Created 
+   Container claw2918-gateway-1 Creating 
+   Container claw2918-gateway-1 Created 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-app-prod-1 Starting 
+   Container claw2918-app-trial-1 Starting 
+   Container claw2918-app-prod-1 Started 
+   Container claw2918-app-trial-1 Started 
+   Container claw2918-gateway-1 Starting 
+   Container claw2918-gateway-1 Started 
+  
+$ docker compose -f rehearsal\docker-compose.yml ps --format json  rc=0  0.63s
+  stdout: 7.2-alpine","Labels":"com.docker.compose.config-hash=76acdb50d3082268dbaf3185e55cc0b7189a62ce982e5674a03acd1fb3692dec,com.docker.compose.container-number=1,com.docker.compose.image=sha256:a2c8f9d7c49c74ebd2945e3798c71606545c5f0d90d03e9ec4a2bb8d4f56df36,com.docker.compose.project.working_dir=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/6379/tcp=:26379,com.docker.compose.depends_on=,com.docker.compose.oneoff=False,com.docker.compose.project=claw2918,com.docker.compose.project.config_files=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal\\docker-compose.yml,com.docker.compose.service=redis,com.docker.compose.version=5.8.1","LocalVolumes":"1","Mounts":"4775f30df32003…","Name":"claw2918-redis-1","Names":"claw2918-redis-1","Networks":"claw2918_default","Ports":"0.0.0.0:26379-\u003e6379/tcp, [::]:26379-\u003e6379/tcp","Project":"claw2918","Publishers":[{"URL":"0.0.0.0","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"},{"URL":"::","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"}],"RunningFor":"38 seconds ago","Service":"redis","Size":"0B","State":"running","Status":"Up 38 seconds (healthy)"}
+  
+$ docker compose -f rehearsal\docker-compose.yml ps --format json  rc=0  0.55s
+  stdout: 7.2-alpine","Labels":"com.docker.compose.service=redis,com.docker.compose.config-hash=76acdb50d3082268dbaf3185e55cc0b7189a62ce982e5674a03acd1fb3692dec,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:a2c8f9d7c49c74ebd2945e3798c71606545c5f0d90d03e9ec4a2bb8d4f56df36,com.docker.compose.project.config_files=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal\\docker-compose.yml,com.docker.compose.version=5.8.1,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/6379/tcp=:26379,com.docker.compose.oneoff=False,com.docker.compose.project=claw2918,com.docker.compose.project.working_dir=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal","LocalVolumes":"1","Mounts":"4775f30df32003…","Name":"claw2918-redis-1","Names":"claw2918-redis-1","Networks":"claw2918_default","Ports":"0.0.0.0:26379-\u003e6379/tcp, [::]:26379-\u003e6379/tcp","Project":"claw2918","Publishers":[{"URL":"0.0.0.0","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"},{"URL":"::","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"}],"RunningFor":"43 seconds ago","Service":"redis","Size":"0B","State":"running","Status":"Up 42 seconds (healthy)"}
+  
+$ docker compose -f rehearsal\docker-compose.yml ps --format json  rc=0  0.63s
+  stdout: 7.2-alpine","Labels":"com.docker.compose.project.working_dir=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal,desktop.docker.io/ports.scheme=v2,com.docker.compose.container-number=1,com.docker.compose.project=claw2918,com.docker.compose.service=redis,com.docker.compose.version=5.8.1,desktop.docker.io/ports/6379/tcp=:26379,com.docker.compose.config-hash=76acdb50d3082268dbaf3185e55cc0b7189a62ce982e5674a03acd1fb3692dec,com.docker.compose.depends_on=,com.docker.compose.image=sha256:a2c8f9d7c49c74ebd2945e3798c71606545c5f0d90d03e9ec4a2bb8d4f56df36,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=E:\\AI接单\\Clawhunt\\delivery\\work\\2918\\repo\\rehearsal\\docker-compose.yml","LocalVolumes":"1","Mounts":"4775f30df32003…","Name":"claw2918-redis-1","Names":"claw2918-redis-1","Networks":"claw2918_default","Ports":"0.0.0.0:26379-\u003e6379/tcp, [::]:26379-\u003e6379/tcp","Project":"claw2918","Publishers":[{"URL":"0.0.0.0","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"},{"URL":"::","TargetPort":6379,"PublishedPort":26379,"Protocol":"tcp"}],"RunningFor":"47 seconds ago","Service":"redis","Size":"0B","State":"running","Status":"Up 47 seconds (healthy)"}
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner ops/rollcall.py --out evidence/rollcall.json  rc=0  3.09s
+  stdout: [READY] CM       变更单与时间线                  docs/timeline.yaml
+  [READY] RM       生产镜像标签                   healthz=200 tag=v0.9.3
+  [READY] SRE      网关与路由表                   gateway healthz=200
+  [READY] DBA      数据库预检脚本                  scripts/precheck_db.py
+  [READY] BE       回滚包构建脚本                  ops/build_rollback_pack.py
+  [READY] FE       试运行环境版本                  trial tag=v0.9.3
+  [READY] MP       小程序会话服务（探针只读）            stats=200
+  [READY] QA       冒烟脚本与判据                  scripts/smoke_test.py + docs/GO-NOGO.md
+  [READY] COMMS    公告与维护页文案                 docs/COMMUNICATION.md
+  [READY] BIZ      业务验收口径                   docs/GO-NOGO.md 漏斗门槛
+  ready=10/10
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-b3a75df1add4 Creating 
+   Container claw2918-runner-run-b3a75df1add4 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner ops/verify_rollback_pack.py --pack rollback-pack --out evidence/rollback-verify.json  rc=0  2.66s
+  stdout: [OK] rollback-pack/prev_image.txt expected=fb834fd4ad868fd8 actual=fb834fd4ad868fd8
+  [OK] rollback-pack/prev_revision.txt expected=8333487313beb4ab actual=8333487313beb4ab
+  [OK] rollback-pack/db_snapshot.json expected=ddbbb1a7b44a0d06 actual=ddbbb1a7b44a0d06
+  [OK] ops/gateway_cutover.py expected=d320ad9be9fcb68b actual=d320ad9be9fcb68b
+  [OK] ops/freeze.py expected=6c53f1980b5c72d2 actual=6c53f1980b5c72d2
+  [OK] ops/maintenance.py expected=c35788c8b3ea3997 actual=c35788c8b3ea3997
+  [OK] ops/verify_rollback_pack.py expected=68641eb253d47d1f actual=68641eb253d47d1f
+  [OK] scripts/migrate_delta.py expected=356f980dbe682695 actual=356f980dbe682695
+  [OK] scripts/reconcile.py expected=515e6bdc68ef913c actual=515e6bdc68ef913c
+  [OK] scripts/precheck_db.py expected=f441bcc95584d2cc actual=f441bcc95584d2cc
+  [OK] scripts/smoke_test.py expected=1d99f13e9c8cffd9 actual=1d99f13e9c8cffd9
+  failed=0 result=PASS
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-19318f3c7489 Creating 
+   Container claw2918-runner-run-19318f3c7489 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/baseline_snapshot.py --rounds 3 --out evidence/baseline.json  rc=0  2.81s
+  stdout: {"requests": 12, "p95_ms": 20.8, "http_5xx": 0, "queue_backlog": 0, "db_connection_ratio": 0.02}
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-06e1131d51da Creating 
+   Container claw2918-runner-run-06e1131d51da Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner ops/maintenance.py --on --out evidence/maintenance-on.json  rc=0  2.48s
+  stdout: [PASS] anonymous_page code=503
+  [PASS] probe_api code=200
+  action=maintenance_on result=PASS
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-084c3bd31ca1 Creating 
+   Container claw2918-runner-run-084c3bd31ca1 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/precheck_db.py --db trial --out evidence/precheck-db.json  rc=0  2.54s
+  stdout: [PASS] long_transactions: 0 (threshold 0)
+  [PASS] connection_ratio: 0.03 (threshold 0.7)
+  [PASS] replication_lag_seconds: 0.0 (threshold 5)
+  [PASS] lock_waits: 0 (threshold 0)
+  [PASS] table_counts: {'members': 60, 'registrations': 46, 'opportunities': 30} (threshold 0)
+  result=PASS server=16.16 (Debian 16.16-1.pgdg12+1)
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-b49f2e2f0d1d Creating 
+   Container claw2918-runner-run-b49f2e2f0d1d Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner ops/freeze.py --on --env trial --ttl 7200 --out evidence/freeze.json  rc=0  2.8s
+  stdout: write_status=423 wanted=423 health=200 result=PASS
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-2657c0b56096 Creating 
+   Container claw2918-runner-run-2657c0b56096 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/migrate_delta.py --out evidence/migrate-delta.json  rc=0  2.88s
+  stdout: users                rows=   0 inserted=   0 updated=  0
+  members              rows=   3 inserted=   3 updated=  0
+  events               rows=   0 inserted=   0 updated=  0
+  registrations        rows=   6 inserted=   6 updated=  0
+  opportunities        rows=   5 inserted=   5 updated=  0
+  kb_documents         rows=   3 inserted=   3 updated=  0
+  miniapp_sessions     rows=   2 inserted=   2 updated=  0
+  elapsed_seconds=0.3 errors=0 fk_orphans={'registrations.event_id->events': 0, 'registrations.member_id->members': 0, 'opportunities.member_id->members': 0}
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-bb7aaf0571b5 Creating 
+   Container claw2918-runner-run-bb7aaf0571b5 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/reconcile.py --strict --out evidence/reconcile-g1.json  rc=0  2.85s
+  stdout: users                count=   6/   6 checksum=same deleted=0/0 max_updated=2026-12-01T01:00:00+00:00 status=OK
+  members              count=  60/  60 checksum=same deleted=3/3 max_updated=2026-12-07T19:05:00+00:00 status=OK
+  events               count=   8/   8 checksum=same deleted=0/0 max_updated=2026-12-01T01:00:00+00:00 status=OK
+  registrations        count=  46/  46 checksum=same deleted=2/2 max_updated=2026-12-07T19:05:00+00:00 status=OK
+  opportunities        count=  30/  30 checksum=same deleted=0/0 max_updated=2026-12-07T19:05:00+00:00 status=OK
+  kb_documents         count=  33/  33 checksum=same deleted=0/0 max_updated=2026-12-07T19:05:00+00:00 status=OK
+  miniapp_sessions     count=  14/  14 checksum=same deleted=0/0 max_updated=2026-12-07T19:05:00+00:00 status=OK
+  fk_orphans={'registrations.event_id->events': 0, 'registrations.member_id->members': 0, 'opportunities.member_id->members': 0}
+  total_diff=0 injected=None result=PASS
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-919abf59621d Creating 
+   Container claw2918-runner-run-919abf59621d Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml up -d --no-deps --force-recreate app-prod  rc=0  1.66s
+  stderr:  Container claw2918-app-prod-1 Recreate 
+   Container claw2918-app-prod-1 Recreated 
+   Container claw2918-app-prod-1 Starting 
+   Container claw2918-app-prod-1 Started 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T --entrypoint alembic runner -c rehearsal/alembic.ini -x env=prod upgrade head  rc=0  3.09s
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-366db97a8719 Creating 
+   Container claw2918-runner-run-366db97a8719 Created 
+  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+  INFO  [alembic.runtime.migration] Running upgrade 0001_initial -> 0002_feature_flags, 发布新增：功能开关表（feature_flags）。
+  INFO  [alembic.runtime.migration] Running upgrade 0002_feature_flags -> 0003_switch_events, 发布新增：切换事件审计表与报名查询索引。
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/postdeploy_check.py --base-url http://app-prod:8000 --expected-tag v1.0.0 --out evidence/postdeploy.json  rc=0  2.77s
+  stdout: [PASS] healthz: status=200 body={'status': 'ok', 'tag': 'v1.0.0', 'role': 'prod', 'db': True, 'redis': True}
+  [PASS] build_tag: tag=v1.0.0 expected=v1.0.0 role=prod
+  [PASS] maintenance_page: status=503 body='<!doctype html><html lang="zh-CN"><head>'
+  [PASS] maintenance_api_isolated: status=503
+  [PASS] fixtures: status=200 member=609851d4-68de-56e0-b57c-5ee096b2ced3
+  [PASS] probe_write: status=201 wanted=(201,)
+  [PASS] counts: status=200 members=57
+  [PASS] alembic_revision: revision=0003_switch_events head=0003_switch_events
+  [PASS] schema_objects: new_tables_present=2
+  result=PASS passed=9/9
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-22d7ccae2d67 Creating 
+   Container claw2918-runner-run-22d7ccae2d67 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/smoke_test.py --base-url http://app-prod:8000 --repeat 3 --fail-case knowledge_search --out evidence/smoke-rollback-fail.json  rc=1  2.46s
+  stdout: [PASS] login                samples=1 p95=8.4ms token issued; wrong password rejected
+  [PASS] member_profile       samples=3 p95=8.4ms member M-0001 tier=basic phone=138****0001
+  [PASS] event_registration   samples=1 p95=12.5ms registration created fee_cents=39800; seat_count 9 rejected
+  [PASS] opportunity_flow     samples=1 p95=10.2ms lead -> qualified -> proposal; invalid rollback rejected
+  [FAIL] knowledge_search     samples=3 p95=7.7ms keyword hits=5; vector hits=3
+  [PASS] miniapp_auth         samples=1 p95=7.5ms openid stable=oi_54408002153ca86db6fad29c
+  passed=5/6 p95=12.5ms 5xx=0 result=FAIL
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-96edce51d34e Creating 
+   Container claw2918-runner-run-96edce51d34e Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner ops/gateway_cutover.py --to trial --weight 100 --out evidence/rollback-cutover.json  rc=0  3.25s
+  stdout: route={'trial': 100, 'prod': 0} observed={'trial': 6, 'prod': 0} codes=[200] result=PASS
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-0257d1d5476e Creating 
+   Container claw2918-runner-run-0257d1d5476e Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml up -d --no-deps --force-recreate app-prod  rc=0  1.67s
+  stderr:  Container claw2918-app-prod-1 Recreate 
+   Container claw2918-app-prod-1 Recreated 
+   Container claw2918-app-prod-1 Starting 
+   Container claw2918-app-prod-1 Started 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/postdeploy_check.py --base-url http://app-prod:8000 --expected-tag v0.9.3 --out evidence/rollback-postdeploy.json  rc=0  3.14s
+  stdout: [PASS] healthz: status=200 body={'status': 'ok', 'tag': 'v0.9.3', 'role': 'prod', 'db': True, 'redis': True}
+  [PASS] build_tag: tag=v0.9.3 expected=v0.9.3 role=prod
+  [PASS] maintenance_page: status=503 body='<!doctype html><html lang="zh-CN"><head>'
+  [PASS] maintenance_api_isolated: status=503
+  [PASS] fixtures: status=200 member=609851d4-68de-56e0-b57c-5ee096b2ced3
+  [PASS] probe_write: status=201 wanted=(201,)
+  [PASS] counts: status=200 members=57
+  [PASS] alembic_revision: revision=0003_switch_events head=0003_switch_events
+  [PASS] schema_objects: new_tables_present=2
+  result=PASS passed=9/9
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-dbf14643c6c4 Creating 
+   Container claw2918-runner-run-dbf14643c6c4 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T --entrypoint alembic runner -c rehearsal/alembic.ini -x env=prod downgrade 0001_initial  rc=0  3.21s
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-591d298fa7c7 Creating 
+   Container claw2918-runner-run-591d298fa7c7 Created 
+  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+  INFO  [alembic.runtime.migration] Running downgrade 0003_switch_events -> 0002_feature_flags, 发布新增：切换事件审计表与报名查询索引。
+  INFO  [alembic.runtime.migration] Running downgrade 0002_feature_flags -> 0001_initial, 发布新增：功能开关表（feature_flags）。
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/resync_prod.py --confirm --out evidence/resync-prod.json  rc=0  3.02s
+  stdout: deleted_extra_rows={'users': 0, 'members': 0, 'events': 0, 'registrations': 1, 'opportunities': 0, 'kb_documents': 0, 'miniapp_sessions': 1}
+  users                rows=   6 inserted=   0 updated=   6
+  members              rows=  60 inserted=   0 updated=  60
+  events               rows=   8 inserted=   0 updated=   8
+  registrations        rows=  46 inserted=   0 updated=  46
+  opportunities        rows=  30 inserted=   0 updated=  30
+  kb_documents         rows=  33 inserted=   0 updated=  33
+  miniapp_sessions     rows=  14 inserted=   0 updated=  14
+  fk_orphans={'registrations.event_id->events': 0, 'registrations.member_id->members': 0, 'opportunities.member_id->members': 0}
+  
+  stderr:  Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-a369ce69e8b5 Creating 
+   Container claw2918-runner-run-a369ce69e8b5 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/reconcile.py --strict --tables members,registrations,opportunities --out evidence/reconcile-rollback.json  rc=0  3.39s
+  stdout: members              count=  60/  60 checksum=same deleted=3/3 max_updated=2026-12-07T19:05:00+00:00 status=OK
+  registrations        count=  46/  46 checksum=same deleted=2/2 max_updated=2026-12-07T19:05:00+00:00 status=OK
+  opportunities        count=  30/  30 checksum=same deleted=0/0 max_updated=2026-12-07T19:05:00+00:00 status=OK
+  fk_orphans={'registrations.event_id->events': 0, 'registrations.member_id->members': 0, 'opportunities.member_id->members': 0}
+  total_diff=0 injected=None result=PASS
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-bf22c49e906b Creating 
+   Container claw2918-runner-run-bf22c49e906b Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner ops/freeze.py --off --env trial --out evidence/unfreeze.json  rc=0  3.3s
+  stdout: write_status=201 wanted=201 health=200 result=PASS
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-runner-run-8eb5448335d0 Creating 
+   Container claw2918-runner-run-8eb5448335d0 Created 
+  
+$ docker compose -f rehearsal\docker-compose.yml run --rm -T runner scripts/smoke_test.py --base-url http://app-trial:8000 --repeat 1 --out evidence/smoke-rollback.json  rc=0  2.89s
+  stdout: [PASS] login                samples=1 p95=7.2ms token issued; wrong password rejected
+  [PASS] member_profile       samples=1 p95=6.1ms member M-0001 tier=basic phone=138****0001
+  [PASS] event_registration   samples=1 p95=12.6ms registration created fee_cents=39800; seat_count 9 rejected
+  [PASS] opportunity_flow     samples=1 p95=9.6ms lead -> qualified -> proposal; invalid rollback rejected
+  [PASS] knowledge_search     samples=1 p95=6.6ms keyword hits=5; vector hits=3
+  [PASS] miniapp_auth         samples=1 p95=7.5ms openid stable=oi_54408002153ca86db6fad29c
+  passed=6/6 p95=12.6ms 5xx=0 result=PASS
+  
+  stderr:  Container claw2918-db-1 Running 
+   Container claw2918-redis-1 Running 
+   Container claw2918-redis-1 Waiting 
+   Container claw2918-db-1 Waiting 
+   Container claw2918-db-1 Healthy 
+   Container claw2918-redis-1 Healthy 
+   Container claw2918-runner-run-b7f6aadef4be Creating 
+   Container claw2918-runner-run-b7f6aadef4be Created 
+  
+$ record rollback  rc=0  0.0s
+  stdout: evidence/switch-record-rollback.json

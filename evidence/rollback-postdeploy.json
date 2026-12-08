@@ -1,6 +1,6 @@
 {
   "base_url": "http://app-prod:8000",
-  "checked_at": "2026-12-08T05:30:15+00:00",
+  "checked_at": "2026-12-08T05:50:43+00:00",
   "expected_tag": "v0.9.3",
   "checks": [
     {

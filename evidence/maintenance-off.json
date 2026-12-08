@@ -2,7 +2,7 @@
   "action": "maintenance_off",
   "reason": "版本切换窗口维护",
   "actor": "release.mgr",
-  "at": "2026-12-08T05:26:09+00:00",
+  "at": "2026-12-08T05:49:09+00:00",
   "checks": [
     {
       "check": "anonymous_page",

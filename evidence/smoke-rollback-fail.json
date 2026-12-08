@@ -1,0 +1,74 @@
+{
+  "base_url": "http://app-prod:8000",
+  "checked_at": "2026-12-08T05:50:35+00:00",
+  "checks": [
+    {
+      "id": "login",
+      "status": "PASS",
+      "samples": 1,
+      "p95_ms": 8.4,
+      "detail": "token issued; wrong password rejected",
+      "error": null
+    },
+    {
+      "id": "member_profile",
+      "status": "PASS",
+      "samples": 3,
+      "p95_ms": 8.4,
+      "detail": "member M-0001 tier=basic phone=138****0001",
+      "error": null
+    },
+    {
+      "id": "event_registration",
+      "status": "PASS",
+      "samples": 1,
+      "p95_ms": 12.5,
+      "detail": "registration created fee_cents=39800; seat_count 9 rejected",
+      "error": null
+    },
+    {
+      "id": "opportunity_flow",
+      "status": "PASS",
+      "samples": 1,
+      "p95_ms": 10.2,
+      "detail": "lead -> qualified -> proposal; invalid rollback rejected",
+      "error": null
+    },
+    {
+      "id": "knowledge_search",
+      "status": "FAIL",
+      "samples": 3,
+      "p95_ms": 7.7,
+      "detail": "keyword hits=5; vector hits=3",
+      "error": "INJECTED_FAILURE for drill: knowledge_search"
+    },
+    {
+      "id": "miniapp_auth",
+      "status": "PASS",
+      "samples": 1,
+      "p95_ms": 7.5,
+      "detail": "openid stable=oi_54408002153ca86db6fad29c",
+      "error": null
+    }
+  ],
+  "total": 6,
+  "passed": 5,
+  "p95_ms": 12.5,
+  "http_codes": [
+    200,
+    201,
+    400,
+    401,
+    409,
+    422
+  ],
+  "http_5xx": 0,
+  "negative_hits": {
+    "401": 1,
+    "422": 1,
+    "409": 1,
+    "400": 1
+  },
+  "injected_failure": "knowledge_search",
+  "result": "FAIL"
+}

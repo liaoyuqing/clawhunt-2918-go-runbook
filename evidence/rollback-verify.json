@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-08T05:29:37+00:00",
+  "checked_at": "2026-12-08T05:50:09+00:00",
   "manifest": "evidence/rollback-manifest.json",
   "rows": [
     {
@@ -17,8 +17,8 @@
     {
       "path": "rollback-pack/db_snapshot.json",
       "ok": true,
-      "expected": "faa38ee3263be53a",
-      "actual": "faa38ee3263be53a"
+      "expected": "ddbbb1a7b44a0d06",
+      "actual": "ddbbb1a7b44a0d06"
     },
     {
       "path": "ops/gateway_cutover.py",

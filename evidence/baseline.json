@@ -1,9 +1,9 @@
 {
   "base_url": "http://gateway:8000",
-  "captured_at": "2026-12-08T05:29:41+00:00",
+  "captured_at": "2026-12-08T05:50:12+00:00",
   "rounds": 3,
   "requests": 12,
-  "p95_ms": 22.2,
+  "p95_ms": 20.8,
   "http_5xx": 0,
   "p95_threshold_ms": 800,
   "queue_backlog": 0,

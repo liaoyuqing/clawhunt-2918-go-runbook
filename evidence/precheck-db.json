@@ -1,7 +1,7 @@
 {
   "database": "postgresql+psycopg://postgres:***@db:5432/claw2918_trial",
   "server_version": "16.16 (Debian 16.16-1.pgdg12+1)",
-  "checked_at": "2026-12-08T05:29:47+00:00",
+  "checked_at": "2026-12-08T05:50:17+00:00",
   "checks": [
     {
       "id": "long_transactions",
