@@ -1,0 +1,12 @@
+{
+  "action": "freeze_on_trial",
+  "env": "trial",
+  "ttl": 7200,
+  "key": "claw:freeze:trial",
+  "write_status": 423,
+  "wanted_status": 423,
+  "health_status": 200,
+  "health_ok": true,
+  "at": "2026-12-08T05:29:51+00:00",
+  "result": "PASS"
+}

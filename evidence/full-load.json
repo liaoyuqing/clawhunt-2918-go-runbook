@@ -1,0 +1,62 @@
+{
+  "source": "postgresql+psycopg://postgres:***@db:5432/claw2918_trial",
+  "target": "postgresql+psycopg://postgres:***@db:5432/claw2918_prod",
+  "watermark": "2026-12-08T03:00:00+08:00",
+  "tables": [
+    {
+      "table": "users",
+      "rows": 6,
+      "inserted": 6,
+      "updated": 0,
+      "skipped": 0
+    },
+    {
+      "table": "members",
+      "rows": 57,
+      "inserted": 57,
+      "updated": 0,
+      "skipped": 0
+    },
+    {
+      "table": "events",
+      "rows": 8,
+      "inserted": 8,
+      "updated": 0,
+      "skipped": 0
+    },
+    {
+      "table": "registrations",
+      "rows": 40,
+      "inserted": 40,
+      "updated": 0,
+      "skipped": 0
+    },
+    {
+      "table": "opportunities",
+      "rows": 25,
+      "inserted": 25,
+      "updated": 0,
+      "skipped": 0
+    },
+    {
+      "table": "kb_documents",
+      "rows": 30,
+      "inserted": 30,
+      "updated": 0,
+      "skipped": 0
+    },
+    {
+      "table": "miniapp_sessions",
+      "rows": 12,
+      "inserted": 12,
+      "updated": 0,
+      "skipped": 0
+    }
+  ],
+  "total_rows": 178,
+  "fk_orphans": {
+    "registrations.event_id->events": 0,
+    "registrations.member_id->members": 0,
+    "opportunities.member_id->members": 0
+  }
+}

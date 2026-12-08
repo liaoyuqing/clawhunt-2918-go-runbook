@@ -1,0 +1,311 @@
+# 切换时间线单一事实源（RUNBOOK.md / gantt.png / PDF / selfcheck 均由此文件派生）
+meta:
+  ticket: "S4-GO-012"
+  artifact: "生产切换 Runbook"
+  version: "v1.0"
+  timezone: "Asia/Shanghai"
+  window_day: "D 日（周六，非营业时段）"
+  t_zero_note: "T-0 = 02:00 起算的 T+0 即 03:00，指冻结试运行环境写入的时刻"
+window:
+  start: "02:00"
+  end: "06:00"
+  minutes: 240
+  max_minutes: 240
+  business_open: "08:00"
+  t_zero: "03:00"
+buffer:
+  start: "05:00"
+  end: "06:00"
+  minutes: 60
+  min_minutes: 60
+  from_action: "S12 路由切换完成（最后不可逆动作）"
+  rollback_estimate_minutes: 18
+phases:
+  - id: P0
+    name: 召集与就位
+    start: "02:00"
+    end: "02:50"
+  - id: P1
+    name: 冻结与增量迁移
+    start: "03:00"
+    end: "03:50"
+  - id: P2
+    name: 部署与冒烟
+    start: "04:00"
+    end: "04:45"
+  - id: P3
+    name: 切流与观察
+    start: "04:50"
+    end: "05:50"
+steps:
+  - id: S01
+    anchor: "T-60"
+    start: "02:00"
+    end: "02:10"
+    minutes: 10
+    phase: P0
+    role: "发布经理（备岗：变更经理）"
+    title: "召集与就位确认"
+    command: "python ops/rollcall.py --group release-2918 --roles 9；随后逐项勾选就位清单（沟通群、监控大屏、值班表、回滚包目录、跳板机）"
+    success: "9 个角色全部在沟通群内以固定格式回复「就位 + 姓名 + 工位」；6 块监控面板无 NO DATA；回滚包目录与发布单 sha256 清单一致；跳板机与生产只读账号可用"
+    failure: "任一角色 10 分钟内未就位 → 启用备岗并在群内公告；回滚包缺失或 sha256 不符 → 立即 No-Go，按沟通模板 B 取消窗口，不进入后续步骤"
+  - id: S02
+    anchor: "T-50"
+    start: "02:10"
+    end: "02:20"
+    minutes: 10
+    phase: P0
+    role: "值班运维 SRE（备岗：后端负责人）"
+    title: "回滚包与镜像标签核验"
+    command: "python ops/verify_rollback_pack.py --manifest evidence/rollback-manifest.json --pack /srv/release/rollback/<prev_tag>"
+    success: "校验退出码 0；prev 镜像 digest 可拉取；上一版 DB 结构快照可读；回滚脚本 7 个文件齐全且可执行"
+    failure: "校验失败 → 15 分钟内从制品库重取；仍失败 → No-Go 取消窗口（无回滚包不得切换）"
+  - id: S03
+    anchor: "T-40"
+    start: "02:20"
+    end: "02:30"
+    minutes: 10
+    phase: P0
+    role: "值班运维 SRE"
+    title: "监控与告警基线快照"
+    command: "python scripts/baseline_snapshot.py --rounds 5 --out evidence/baseline.json"
+    success: "基线写入文件且采集点 5 个；当前 5xx 率 = 0；P95 ≤ 800ms；队列积压 < 100；DB 连接占用 < 70%"
+    failure: "基线采集缺口或 5xx > 0 → 先排查 15 分钟；未恢复则 No-Go（基线不可信时无法判断上线后劣化）"
+  - id: S04
+    anchor: "T-30"
+    start: "02:30"
+    end: "02:40"
+    minutes: 10
+    phase: P0
+    role: "运营沟通 COMMS（备岗：工作台前端）"
+    title: "发布维护公告并开启工作台维护页"
+    command: "python ops/maintenance.py --on --reason release-2918 --channels workbench,site,miniapp；三端各访问一次维护页截图存档"
+    success: "工作台、官网、小程序三端均返回维护页（HTTP 503 + 维护文案 + 预计恢复时间）；公告已发企业微信、短信 2 个渠道；截图 3 张入库"
+    failure: "维护页未生效 → 执行 maintenance.py --off 一键回退并检查网关；公告已发但维护页失败时 15 分钟内不恢复则推迟窗口"
+  - id: S05
+    anchor: "T-20"
+    start: "02:40"
+    end: "02:50"
+    minutes: 10
+    phase: P0
+    role: "数据库管理员 DBA"
+    title: "冻结前预检（长事务、复制延迟、配额）"
+    command: "psql -X -f ops/precheck_freeze.sql -o evidence/precheck-freeze.txt"
+    success: "运行超过 60 秒的事务数 = 0；复制延迟 < 5s；WAL 保留量 < 20%；表膨胀检查无异常；无未提交的迁移"
+    failure: "存在长事务 → pg_terminate_backend 清理后重跑（≤10 分钟）；复制延迟或 WAL 超限 → No-Go 并顺延窗口"
+  - id: S06
+    anchor: "T-0"
+    start: "03:00"
+    end: "03:10"
+    minutes: 10
+    phase: P1
+    role: "后端负责人（备岗：值班运维）"
+    title: "冻结试运行环境写入"
+    command: "python ops/freeze.py --on --env trial --ttl 4h；校验写接口返回 423、只读接口 200"
+    success: "写接口（报名、商机流转、会员编辑）全部返回 423 Locked；只读接口 200；冻结审计日志 1 条；冻结时钟偏移 < 1s"
+    failure: "写接口仍返回 200 → 立即停止切换，恢复未冻结状态并排查 15 分钟；超时则 No-Go（冻结不彻底会导致迁移后数据回写丢失）"
+  - id: S07
+    anchor: "T+10"
+    start: "03:10"
+    end: "03:35"
+    minutes: 25
+    phase: P1
+    role: "数据库管理员 DBA"
+    title: "执行终次增量数据迁移"
+    command: "python scripts/migrate_delta.py --source trial --target prod --watermark evidence/watermark.txt --batch 500"
+    success: "退出码 0；7 张表迁移行数与源端增量一致；error 0、skip 0、重试 0、外键孤儿 0 行；总耗时 ≤ 25 分钟；迁移前后水位文件一致"
+    failure: "单表失败 → 按表重试 1 次（幂等 upsert）；重试仍失败 → 放弃增量并回滚到未迁移状态，G1 判 No-Go"
+  - id: S08
+    anchor: "T+40"
+    start: "03:40"
+    end: "03:50"
+    minutes: 10
+    phase: P1
+    role: "数据库管理员 DBA"
+    title: "数据核对（差异必须为 0）"
+    command: "python scripts/reconcile.py --strict --tables members,events,registrations,opportunities,kb_documents,miniapp_sessions --out evidence/reconcile-g1.json"
+    success: "总差异 = 0：逐表计数差 0、行校验和差 0、金额合计差 0 分、软删除计数差 0、max(updated_at) 目标 ≥ 源；脚本退出码 0"
+    failure: "任一差异 ≠ 0 → 记录差异样本（前 20 行主键）到 evidence/diff-g1.csv，立即按 G1 判 No-Go 并进入回滚预案 R1"
+  - id: S09
+    anchor: "T+60"
+    start: "04:00"
+    end: "04:20"
+    minutes: 20
+    phase: P2
+    role: "值班运维 SRE（备岗：后端负责人）"
+    title: "部署生产版本（指定镜像标签 + alembic upgrade head）"
+    command: "docker compose -f deploy/docker-compose.prod.yml pull app && APP_TAG=<release_tag> docker compose -f deploy/docker-compose.prod.yml up -d --no-deps app；alembic -x env=prod upgrade head"
+    success: "3/3 副本 ready；镜像 digest 与发布单一致；alembic current 输出 head revision；部署耗时 ≤ 20 分钟；滚动期间维护页保持 503"
+    failure: "镜像拉取失败 → 用制品库缓存重试 1 次；alembic 失败 → 立即 downgrade 到 prev revision 并 G2 判 No-Go；副本未 ready → 回退 prev tag（R2）"
+  - id: S10
+    anchor: "T+80"
+    start: "04:20"
+    end: "04:30"
+    minutes: 10
+    phase: P2
+    role: "值班运维 SRE"
+    title: "部署后自检"
+    command: "python scripts/postdeploy_check.py --base-url <gateway> --expected-tag <release_tag>"
+    success: "9 项全绿：健康检查 200、版本号 = 发布标签、维护页 503 含维护文案、匿名写被隔离（503/401/403）、探针 fixtures 200、探针写 201、库存量 > 0、alembic 版本 = 0003、新表 2 张存在；无新 ERROR 日志"
+    failure: "任一项失败 → 回退 prev tag（R2）并 G2 判 No-Go；仅版本号不符时允许 5 分钟内重建副本，超时即回退；探针写 423 说明冻结未解除，按维护页排查"
+  - id: S11
+    anchor: "T+90"
+    start: "04:30"
+    end: "04:45"
+    minutes: 15
+    phase: P2
+    role: "测试负责人 QA（备岗：业务验收代表）"
+    title: "冒烟测试 6 条"
+    command: "python scripts/smoke_test.py --base-url <gateway> --repeat 5 --out evidence/smoke-g2.json"
+    success: "6/6 PASS：登录、会员档案、活动报名、商机流转、知识库检索、小程序认证；P95 ≤ 800ms；5xx = 0；负向用例 401 与 409 各命中 1 次"
+    failure: "非幂等用例失败不重试，幂等读数类失败可重试 1 次；仍失败 → G2 判 No-Go 并进入回滚 R1（不再继续切流）"
+  - id: S12
+    anchor: "T+120"
+    start: "04:50"
+    end: "04:55"
+    minutes: 5
+    phase: P3
+    role: "值班运维 SRE"
+    title: "切换 DNS / 网关路由并开始观察"
+    command: "python ops/gateway_cutover.py --to prod --weight 100；或推送网关权重配置 0→100"
+    success: "网关 100% 流量指向 prod；DNS 解析 2/2 探测点生效（TTL 60s）；经网关 /healthz 返回 prod 标签；旧路由保留一键回切开关"
+    failure: "流量切换后错误率上升 → 2 分钟内执行 ops/gateway_cutover.py --to trial 回切并观察 10 分钟；回切失败即 R1 + 升级变更经理"
+  - id: S13
+    anchor: "T+130"
+    start: "04:55"
+    end: "05:25"
+    minutes: 30
+    phase: P3
+    role: "值班运维 SRE + 后端负责人"
+    title: "观察期 30 分钟（采样与阈值比对）"
+    command: "python scripts/observe.py --minutes 30 --interval 60 --baseline evidence/baseline.json --out evidence/observe-g3.json"
+    success: "30 分钟内 5xx 率 ≤ 0.1%、网关 P95 ≤ 800ms、P1/P2 告警 0 条、登录/报名/商机 3 条核心链路成功率 ≥ 基线 80%；采样点 ≥ 30 个"
+    failure: "任一阈值击穿 → 立即按 G3 判 No-Go，停止观察并执行 R1；P1 告警（如 5xx > 5%）不等观察期结束即回滚"
+  - id: S14
+    anchor: "T+150"
+    start: "05:30"
+    end: "05:40"
+    minutes: 10
+    phase: P3
+    role: "运营沟通 COMMS + 发布经理"
+    title: "关闭维护页并发布上线公告"
+    command: "python ops/maintenance.py --off；发布上线公告（企业微信、短信、站内信）"
+    success: "三端维护页撤销且首页 200；公告 3 个渠道发送成功；客服话术卡片已下发；用户可见的新功能入口逐个点开确认"
+    failure: "撤销后出现 5xx → 重新开启维护页并回滚（R1）；公告发送失败 → 15 分钟内改用备用渠道补发，不阻塞技术收尾"
+  - id: S15
+    anchor: "T+180"
+    start: "05:40"
+    end: "05:50"
+    minutes: 10
+    phase: P3
+    role: "变更经理（+ 发布经理）"
+    title: "宣布切换完成或触发回滚"
+    command: "在切换群发布结论卡片：Go 结论 = 切换完成；或 No-Go 结论 = 触发回滚并启动 R1。写切换记录并冻结发布单"
+    success: "结论卡片发出且 9 个角色确认；切换记录（含每步实际时间）归档；发布单状态更新为「已上线」；监控转入常规值班"
+    failure: "结论不明确或角色确认缺失 → 变更经理按保守原则判 No-Go，执行 R1，不得「带病上线」"
+decisions:
+  - id: G1
+    name: "迁移核对后"
+    at: "03:55"
+    window: "03:55-04:00"
+    owner: "数据库管理员 DBA"
+    approver: "发布经理（双签放行）"
+    veto: "变更经理"
+    role_note: "DBA 判技术、发布经理放行、变更经理可否决；三人对结论共同签字"
+    criteria:
+      - "reconcile 总差异 = 0（7 张表逐表计数差 0、行校验和差 0，外键孤儿 0 行）"
+      - "金额合计差 = 0 分（fee_cents 与 amount_cents 两列分别核对）"
+      - "软删除计数差 = 0 行，deleted_at 非空行的行校验和一致"
+      - "max(updated_at) 目标库 ≥ 源库，差值 ≤ 0 秒"
+      - "迁移日志 error = 0、skip = 0、重试 = 0，耗时 ≤ 25 分钟"
+      - "目标库运行超过 60 秒的事务 = 0，连接占用 < 70%"
+    on_fail: "任一不满足即 No-Go：保留维护页、维持冻结，执行回滚 R1-R3 后按模板 C 通报"
+    action: "放行进入 S09 部署"
+  - id: G2
+    name: "冒烟之后"
+    at: "04:45"
+    window: "04:45-04:50"
+    owner: "测试负责人 QA"
+    approver: "发布经理（双签放行）"
+    veto: "变更经理"
+    role_note: "QA 出结论、发布经理放行、变更经理可否决；业务验收代表列席"
+    criteria:
+      - "冒烟 6/6 PASS（6 条用例：登录、会员档案、活动报名、商机流转、知识库检索、小程序认证）"
+      - "6 条用例 P95 ≤ 800ms，5xx = 0，负向用例 401/409 各命中 1 次"
+      - "应用 ERROR 日志 = 0 条（部署后 10 分钟窗口）"
+      - "alembic current = head，revision 与发布单逐字符比对 1 次一致"
+      - "生产镜像 digest = 发布单 digest，副本 3/3 ready（3 个副本全部就绪）"
+      - "维护页在 prod 生效：匿名 GET / 返回 503 维护页、匿名写接口 503、探针写接口 201（1 条新记录）"
+    on_fail: "任一不满足即 No-Go：不切流，执行回滚 R1-R3，按模板 C 通报并登记复盘"
+    action: "放行进入 S12 切流"
+  - id: G3
+    name: "观察期后"
+    at: "05:25"
+    window: "05:25-05:30"
+    owner: "变更经理"
+    approver: "业务验收代表（共同签字）"
+    veto: "变更经理一票否决"
+    role_note: "变更经理拥有最终否决权；业务验收代表确认业务口径；发布经理汇报数据"
+    criteria:
+      - "30 分钟观察窗 5xx 率 ≤ 0.1%（失败请求 / 总请求）"
+      - "网关 P95 ≤ 800ms，P99 ≤ 1500ms"
+      - "P1/P2 告警 = 0 条，P3 告警 ≤ 3 条且已登记处理人"
+      - "登录/报名/商机流转 3 条核心链路成功率 ≥ 试运行基线 80%"
+      - "观察期内新增样本后二次 reconcile 差异 = 0 行"
+      - "DB 连接占用 < 80%，复制延迟 < 5s；回滚余量 ≥ 18 分钟"
+    on_fail: "任一不满足即 No-Go：立即执行回滚 R1-R7，按模板 C 通报，24 小时内出复盘"
+    action: "放行进入 S14 关闭维护页与上线公告"
+rollback:
+  trigger: "任一 Go/No-Go 判 No-Go、观察期阈值击穿、或出现 P1 告警 / 数据不一致 / 安全事件"
+  estimate_minutes: 18
+  latest_trigger: "05:25（观察期结束时仍余 35 分钟，覆盖 18 分钟回滚用时）"
+  steps:
+    - id: R1
+      minutes: 3
+      role: "值班运维 SRE"
+      title: "路由回切"
+      command: "python ops/gateway_cutover.py --to trial --weight 100"
+      success: "网关与 DNS 100% 回到试运行环境，经网关 /healthz 返回 trial 标签"
+      failure: "回切失败 → 保留维护页并升级变更经理，改用负载均衡后端摘除 prod 节点"
+    - id: R2
+      minutes: 4
+      role: "值班运维 SRE"
+      title: "回退应用版本"
+      command: "APP_TAG=<prev_tag> docker compose -f deploy/docker-compose.prod.yml up -d --no-deps app"
+      success: "副本 3/3 ready，版本号 = prev_tag，digest 与回滚包清单一致"
+      failure: "回退失败 → 从回滚包本地镜像加载后重试；仍失败则保持维护页并启动应急审批"
+    - id: R3
+      minutes: 4
+      role: "数据库管理员 DBA"
+      title: "回退数据库结构"
+      command: "alembic -x env=prod downgrade <prev_revision> && alembic -x env=prod current"
+      success: "alembic current = prev_revision；表结构与回滚包快照一致（结构校验脚本退出码 0）"
+      failure: "downgrade 失败 → 停止写流量，用上一版快照恢复；恢复期间保持维护页"
+    - id: R4
+      minutes: 3
+      role: "数据库管理员 DBA"
+      title: "数据一致性校正"
+      command: "python scripts/resync_prod.py --confirm && python scripts/reconcile.py --strict --tables members,registrations,opportunities --out evidence/reconcile-rollback.json"
+      success: "resync 退出码 0 且回滚后三张写入表差异 = 0；观察期内写入 prod 的样本已按切换记录登记并人工确认丢弃策略"
+      failure: "差异 ≠ 0 → 导出差异样本交 DBA 人工比对，维护页保持开启直至归零"
+    - id: R5
+      minutes: 1
+      role: "后端负责人"
+      title: "解冻试运行写入"
+      command: "python ops/freeze.py --off --env trial"
+      success: "写接口恢复 200，冻结审计日志记录解除时间"
+      failure: "解冻失败 → 手工删除冻结标记并复核写接口，5 分钟内未恢复升级变更经理"
+    - id: R6
+      minutes: 2
+      role: "测试负责人 QA"
+      title: "回滚后回归"
+      command: "python scripts/smoke_test.py --base-url <gateway> --repeat 1 --out evidence/smoke-rollback.json"
+      success: "6/6 PASS 且版本为 prev_tag；维护页仍开启（对外仍不可写）"
+      failure: "任一条失败 → 维持维护页，升级为 P1 事故，按应急预案处理"
+    - id: R7
+      minutes: 1
+      role: "变更经理 + 运营沟通"
+      title: "公告与登记"
+      command: "按模板 C 发布回滚公告；登记回滚时刻表、影响面与复盘会时间"
+      success: "公告 3 个渠道送达；回滚记录归档；复盘会约定在 24 小时内"
+      failure: "渠道发送失败 → 15 分钟内换用备用渠道，公告内容不变"

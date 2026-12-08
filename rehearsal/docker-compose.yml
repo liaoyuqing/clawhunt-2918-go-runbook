@@ -1,0 +1,129 @@
+name: claw2918
+
+x-app-env: &app-env
+  CLAW_REDIS_URL: redis://redis:6379/0
+  CLAW_SECRET_KEY: ${APP_SECRET_KEY:?APP_SECRET_KEY must be set}
+  CLAW_PROBE_TOKEN: ${PROBE_TOKEN:?PROBE_TOKEN must be set}
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: claw2918
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d claw2918"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:7.2-alpine
+    command: ["redis-server", "--appendonly", "no", "--save", ""]
+    ports:
+      - "26379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  app-trial:
+    image: claw2918-app:${APP_TAG:-v1.0.0}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-python:3.11-slim}
+        PIP_INDEX: ${PIP_INDEX:-}
+    environment:
+      <<: *app-env
+      CLAW_DB_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@db:5432/claw2918_trial
+      CLAW_BUILD_TAG: ${TRIAL_TAG:-v0.9.3}
+      CLAW_ROLE: trial
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://app-trial:8000/healthz', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "18080:8000"
+
+  app-prod:
+    image: claw2918-app:${APP_TAG:-v1.0.0}
+    environment:
+      <<: *app-env
+      CLAW_DB_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@db:5432/claw2918_prod
+      CLAW_BUILD_TAG: ${PROD_TAG:-v1.0.0}
+      CLAW_ROLE: prod
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://app-prod:8000/healthz', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "18081:8000"
+
+  gateway:
+    image: claw2918-app:${APP_TAG:-v1.0.0}
+    command: ["python", "app/gateway.py"]
+    environment:
+      CLAW_REDIS_URL: redis://redis:6379/0
+      CLAW_UPSTREAM_TRIAL: http://app-trial:8000
+      CLAW_UPSTREAM_PROD: http://app-prod:8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://gateway:8000/healthz', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    depends_on:
+      redis:
+        condition: service_healthy
+      app-trial:
+        condition: service_started
+      app-prod:
+        condition: service_started
+    ports:
+      - "18082:8000"
+
+  runner:
+    image: claw2918-app:${APP_TAG:-v1.0.0}
+    profiles: ["tools"]
+    entrypoint: ["python"]
+    working_dir: /work
+    environment:
+      <<: *app-env
+      PYTHONPATH: /work/rehearsal:/work
+      CLAW_SEED_PASSWORD: ${CLAW_SEED_PASSWORD:?CLAW_SEED_PASSWORD must be set}
+      CLAW_TRIAL_URL: http://app-trial:8000
+      CLAW_PROD_URL: http://app-prod:8000
+      CLAW_GATEWAY_URL: http://gateway:8000
+      CLAW_TRIAL_DB_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@db:5432/claw2918_trial
+      CLAW_PROD_DB_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@db:5432/claw2918_prod
+      CLAW_ADMIN_DB_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@db:5432/claw2918
+    volumes:
+      - ../:/work
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata:

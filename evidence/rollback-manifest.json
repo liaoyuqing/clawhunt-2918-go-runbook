@@ -1,0 +1,66 @@
+{
+  "built_at": "2026-12-08T05:29:21+00:00",
+  "pack_dir": "rollback-pack",
+  "prev_image": "v0.9.3",
+  "prev_revision": "0001_initial",
+  "files": [
+    {
+      "path": "rollback-pack/prev_image.txt",
+      "sha256": "fb834fd4ad868fd821a1706c7f019555109f7ffebcd96ac68775b4c69c7adab0",
+      "bytes": 7
+    },
+    {
+      "path": "rollback-pack/prev_revision.txt",
+      "sha256": "8333487313beb4ab56fc46ee332d09bbe8da8c8d5e3b5a6bcfee4c95f22729b3",
+      "bytes": 13
+    },
+    {
+      "path": "rollback-pack/db_snapshot.json",
+      "sha256": "faa38ee3263be53a1e560a81f720afb168ac99e9ef619dd05cd305054a65d773",
+      "bytes": 316
+    }
+  ],
+  "scripts": [
+    {
+      "path": "ops/gateway_cutover.py",
+      "sha256": "d320ad9be9fcb68b9999f0227f1457ce9cf8352074781a832374d505b776fa06"
+    },
+    {
+      "path": "ops/freeze.py",
+      "sha256": "6c53f1980b5c72d22ec790d6876a27c12e138160b3b15109fee252b6f95664f6"
+    },
+    {
+      "path": "ops/maintenance.py",
+      "sha256": "c35788c8b3ea3997b7e866873c88d747157c0e6aacc8e6aa1aa35ccdff0cd80b"
+    },
+    {
+      "path": "ops/verify_rollback_pack.py",
+      "sha256": "68641eb253d47d1fac45bdcc162dffdaf05f1290386028e54174c2edf527a4d6"
+    },
+    {
+      "path": "scripts/migrate_delta.py",
+      "sha256": "356f980dbe6826953444016ac2faf7ed2089b9e8651caecc95f6c7289dff7d59"
+    },
+    {
+      "path": "scripts/reconcile.py",
+      "sha256": "515e6bdc68ef913ccc0775637d51fade539cec0dfccf3041e0f5af2e04d9c002"
+    },
+    {
+      "path": "scripts/precheck_db.py",
+      "sha256": "f441bcc95584d2cc093a57526b9b9f86c30c708a0ca543a461a5f20cc2991024"
+    },
+    {
+      "path": "scripts/smoke_test.py",
+      "sha256": "1d99f13e9c8cffd9debf326cf3f8b5146b2dc1a4ca9d11e404927294970ddfcd"
+    }
+  ],
+  "rollback_steps": [
+    "R1 gateway_cutover --to trial",
+    "R2 回退应用镜像",
+    "R3 alembic downgrade",
+    "R4 数据一致性复核",
+    "R5 解冻",
+    "R6 冒烟回归",
+    "R7 公告与登记"
+  ]
+}

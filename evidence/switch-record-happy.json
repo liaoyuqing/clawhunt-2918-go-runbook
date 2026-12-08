@@ -1,0 +1,15 @@
+{
+  "record": "switch-record-happy",
+  "generated_at": "2026-12-08 13:26:09",
+  "window": "02:00-06:00",
+  "release": "v1.0.0",
+  "previous_release": "v0.9.3",
+  "conclusion": "上线完成（Go）",
+  "evidence": {
+    "reconcile": "evidence/reconcile-g1.json",
+    "smoke": "evidence/smoke-g2.json",
+    "observe": "evidence/observe-g3.json",
+    "postdeploy": "evidence/postdeploy.json",
+    "rollback_verify": "evidence/rollback-verify.json"
+  }
+}

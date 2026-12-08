@@ -1,0 +1,70 @@
+{
+  "source": "postgresql+psycopg://postgres:***@db:5432/claw2918_trial",
+  "target": "postgresql+psycopg://postgres:***@db:5432/claw2918_prod",
+  "deleted_extra_rows": {
+    "users": 0,
+    "members": 0,
+    "events": 0,
+    "registrations": 1,
+    "opportunities": 0,
+    "kb_documents": 0,
+    "miniapp_sessions": 1
+  },
+  "copied": [
+    {
+      "table": "users",
+      "rows": 6,
+      "inserted": 0,
+      "updated": 6,
+      "skipped": 0
+    },
+    {
+      "table": "members",
+      "rows": 60,
+      "inserted": 0,
+      "updated": 60,
+      "skipped": 0
+    },
+    {
+      "table": "events",
+      "rows": 8,
+      "inserted": 0,
+      "updated": 8,
+      "skipped": 0
+    },
+    {
+      "table": "registrations",
+      "rows": 46,
+      "inserted": 0,
+      "updated": 46,
+      "skipped": 0
+    },
+    {
+      "table": "opportunities",
+      "rows": 30,
+      "inserted": 0,
+      "updated": 30,
+      "skipped": 0
+    },
+    {
+      "table": "kb_documents",
+      "rows": 33,
+      "inserted": 0,
+      "updated": 33,
+      "skipped": 0
+    },
+    {
+      "table": "miniapp_sessions",
+      "rows": 14,
+      "inserted": 0,
+      "updated": 14,
+      "skipped": 0
+    }
+  ],
+  "fk_orphans": {
+    "registrations.event_id->events": 0,
+    "registrations.member_id->members": 0,
+    "opportunities.member_id->members": 0
+  },
+  "result": "PASS"
+}

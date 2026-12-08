@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-08T05:29:37+00:00",
+  "manifest": "evidence/rollback-manifest.json",
+  "rows": [
+    {
+      "path": "rollback-pack/prev_image.txt",
+      "ok": true,
+      "expected": "fb834fd4ad868fd8",
+      "actual": "fb834fd4ad868fd8"
+    },
+    {
+      "path": "rollback-pack/prev_revision.txt",
+      "ok": true,
+      "expected": "8333487313beb4ab",
+      "actual": "8333487313beb4ab"
+    },
+    {
+      "path": "rollback-pack/db_snapshot.json",
+      "ok": true,
+      "expected": "faa38ee3263be53a",
+      "actual": "faa38ee3263be53a"
+    },
+    {
+      "path": "ops/gateway_cutover.py",
+      "ok": true,
+      "expected": "d320ad9be9fcb68b",
+      "actual": "d320ad9be9fcb68b"
+    },
+    {
+      "path": "ops/freeze.py",
+      "ok": true,
+      "expected": "6c53f1980b5c72d2",
+      "actual": "6c53f1980b5c72d2"
+    },
+    {
+      "path": "ops/maintenance.py",
+      "ok": true,
+      "expected": "c35788c8b3ea3997",
+      "actual": "c35788c8b3ea3997"
+    },
+    {
+      "path": "ops/verify_rollback_pack.py",
+      "ok": true,
+      "expected": "68641eb253d47d1f",
+      "actual": "68641eb253d47d1f"
+    },
+    {
+      "path": "scripts/migrate_delta.py",
+      "ok": true,
+      "expected": "356f980dbe682695",
+      "actual": "356f980dbe682695"
+    },
+    {
+      "path": "scripts/reconcile.py",
+      "ok": true,
+      "expected": "515e6bdc68ef913c",
+      "actual": "515e6bdc68ef913c"
+    },
+    {
+      "path": "scripts/precheck_db.py",
+      "ok": true,
+      "expected": "f441bcc95584d2cc",
+      "actual": "f441bcc95584d2cc"
+    },
+    {
+      "path": "scripts/smoke_test.py",
+      "ok": true,
+      "expected": "1d99f13e9c8cffd9",
+      "actual": "1d99f13e9c8cffd9"
+    }
+  ],
+  "failed": 0,
+  "result": "PASS"
+}

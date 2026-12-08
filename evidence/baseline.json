@@ -1,0 +1,35 @@
+{
+  "base_url": "http://gateway:8000",
+  "captured_at": "2026-12-08T05:29:41+00:00",
+  "rounds": 3,
+  "requests": 12,
+  "p95_ms": 22.2,
+  "http_5xx": 0,
+  "p95_threshold_ms": 800,
+  "queue_backlog": 0,
+  "queue_backlog_threshold": 500,
+  "db_connections": 2,
+  "db_max_connections": 100,
+  "db_connection_ratio": 0.02,
+  "funnel": {
+    "login": {
+      "success": 3,
+      "rate": 1.0
+    },
+    "member": {
+      "success": 3,
+      "rate": 1.0
+    },
+    "search": {
+      "success": 3,
+      "rate": 1.0
+    },
+    "stats": {
+      "success": 3,
+      "rate": 1.0
+    }
+  },
+  "http_codes": [
+    200
+  ]
+}

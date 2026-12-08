@@ -1,0 +1,14 @@
+{
+  "database": "postgresql+psycopg://postgres:***@db:5432/claw2918_trial",
+  "base_ts": "2026-12-01T09:00:00+08:00",
+  "delta_ts": "2026-12-08T03:05:00+08:00",
+  "watermark": "2026-12-08T03:00:00+08:00",
+  "counts": {
+    "members": 60,
+    "events": 8,
+    "registrations": 46,
+    "opportunities": 30,
+    "kb_documents": 33,
+    "miniapp_sessions": 14
+  }
+}

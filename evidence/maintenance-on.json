@@ -1,0 +1,19 @@
+{
+  "action": "maintenance_on",
+  "reason": "版本切换窗口维护",
+  "actor": "release.mgr",
+  "at": "2026-12-08T05:29:44+00:00",
+  "checks": [
+    {
+      "check": "anonymous_page",
+      "code": 503,
+      "ok": true
+    },
+    {
+      "check": "probe_api",
+      "code": 200,
+      "ok": true
+    }
+  ],
+  "result": "PASS"
+}

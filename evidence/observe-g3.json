@@ -1,0 +1,73 @@
+{
+  "base_url": "http://gateway:8000",
+  "started_at": "2026-12-08T05:25:35+00:00",
+  "finished_at": "2026-12-08T05:26:06+00:00",
+  "minutes": 0.5,
+  "interval_seconds": 2.0,
+  "samples": 15,
+  "requests": 45,
+  "gateway_requests": 47,
+  "gateway_5xx": 0,
+  "probe_5xx": 0,
+  "five_xx_rate": 0.0,
+  "p95_ms": 35.3,
+  "p99_ms": 48.5,
+  "funnel": {
+    "login": 1.0,
+    "member": 1.0,
+    "search": 1.0,
+    "stats": 1.0
+  },
+  "funnel_floor": {
+    "login": 0.8,
+    "member": 0.8,
+    "search": 0.8,
+    "stats": 0.8
+  },
+  "http_codes": [
+    200
+  ],
+  "checks": [
+    {
+      "id": "5xx_rate",
+      "value": 0.0,
+      "threshold": 0.001,
+      "ok": true
+    },
+    {
+      "id": "p95_ms",
+      "value": 35.3,
+      "threshold": 800,
+      "ok": true
+    },
+    {
+      "id": "p99_ms",
+      "value": 48.5,
+      "threshold": 1500,
+      "ok": true
+    },
+    {
+      "id": "funnel_vs_baseline",
+      "value": {
+        "login": 1.0,
+        "member": 1.0,
+        "search": 1.0,
+        "stats": 1.0
+      },
+      "threshold": {
+        "login": 0.8,
+        "member": 0.8,
+        "search": 0.8,
+        "stats": 0.8
+      },
+      "ok": true
+    },
+    {
+      "id": "samples",
+      "value": 15,
+      "threshold": 3,
+      "ok": true
+    }
+  ],
+  "result": "PASS"
+}

@@ -1,0 +1,80 @@
+﻿== 准备演练环境（重建容器与数据卷）
+镜像预检通过: pgvector/pgvector:pg16, redis:7.2-alpine, python:3.11-slim
+   $ -f rehearsal\docker-compose.yml down -v --remove-orphans  rc=0  2.77s
+   $ -f rehearsal\docker-compose.yml up -d db redis  rc=0  1.47s
+   $ -f rehearsal\docker-compose.yml ps --format json  rc=0  0.61s
+   $ -f rehearsal\docker-compose.yml ps --format json  rc=0  0.61s
+   健康检查通过: db, redis
+   $ -f rehearsal\docker-compose.yml build app-trial  rc=0  2.69s
+   $ -f rehearsal\docker-compose.yml run --rm -T --entrypoint alembic runner -c rehearsal/alembic.ini -x env=trial upgrade head  rc=0  2.81s
+   $ -f rehearsal\docker-compose.yml run --rm -T --entrypoint alembic runner -c rehearsal/alembic.ini -x env=prod upgrade 0001_initial  rc=0  2.95s
+   $ -f rehearsal\docker-compose.yml run --rm -T runner scripts/seed_trial.py  rc=0  3.03s
+   $ -f rehearsal\docker-compose.yml run --rm -T runner scripts/full_load.py  rc=0  3.27s
+   $ -f rehearsal\docker-compose.yml run --rm -T runner ops/build_rollback_pack.py  rc=0  2.96s
+   $ -f rehearsal\docker-compose.yml up -d app-trial app-prod gateway  rc=0  1.6s
+   $ -f rehearsal\docker-compose.yml ps --format json  rc=0  0.67s
+   $ -f rehearsal\docker-compose.yml ps --format json  rc=0  0.64s
+   $ -f rehearsal\docker-compose.yml ps --format json  rc=0  0.57s
+   健康检查通过: app-trial, app-prod, gateway
+== S01 召集与就位点检
+   $ -f rehearsal\docker-compose.yml run --rm -T runner ops/rollcall.py --out evidence/rollcall.json  rc=0  2.54s
+   ☑ 通过 
+== S02 回滚包完整性与校验和核验
+   $ -f rehearsal\docker-compose.yml run --rm -T runner ops/verify_rollback_pack.py --pack rollback-pack --out evidence/rollback-verify.json  rc=0  2.57s
+   ☑ 通过 
+== S03 切换前基线采样（流量/延迟/漏斗）
+   $ -f rehearsal\docker-compose.yml run --rm -T runner scripts/baseline_snapshot.py --rounds 3 --out evidence/baseline.json  rc=0  3.42s
+   ☑ 通过 
+== S04 维护公告发布 + 维护页上线
+   $ -f rehearsal\docker-compose.yml run --rm -T runner ops/maintenance.py --on --out evidence/maintenance-on.json  rc=0  3.63s
+   ☑ 通过 
+== S05 冻结前数据库预检
+   $ -f rehearsal\docker-compose.yml run --rm -T runner scripts/precheck_db.py --db trial --out evidence/precheck-db.json  rc=0  2.93s
+   ☑ 通过 
+== S06 冻结试运行库写入（写请求 423）
+   $ -f rehearsal\docker-compose.yml run --rm -T runner ops/freeze.py --on --env trial --ttl 7200 --out evidence/freeze.json  rc=0  3.6s
+   ☑ 通过 
+== S07 终次增量迁移（watermark 之后）
+   $ -f rehearsal\docker-compose.yml run --rm -T runner scripts/migrate_delta.py --out evidence/migrate-delta.json  rc=0  3.21s
+   ☑ 通过 
+== S08 数据核对（计数/校验和/金额/软删除/水位）
+   $ -f rehearsal\docker-compose.yml run --rm -T runner scripts/reconcile.py --strict --out evidence/reconcile-g1.json  rc=0  2.71s
+   ☑ 通过 
+== G1 G1 数据核对 Go/No-Go
+   ☑ 通过 evidence/reconcile-g1.json result=PASS
+== S09 部署新版本镜像 + alembic upgrade head
+   $ -f rehearsal\docker-compose.yml up -d --no-deps --force-recreate app-prod  rc=0  1.58s
+   $ -f rehearsal\docker-compose.yml run --rm -T --entrypoint alembic runner -c rehearsal/alembic.ini -x env=prod upgrade head  rc=0  3.29s
+   ☑ 通过 
+== S10 部署自检（版本/维护页/schema/探针写）
+   $ -f rehearsal\docker-compose.yml run --rm -T runner scripts/postdeploy_check.py --base-url http://app-prod:8000 --expected-tag v1.0.0 --out evidence/postdeploy.json  rc=0  3.14s
+   ☑ 通过 
+== S11 六条冒烟用例（本场景注入知识库检索失败以触发 G2）
+   $ -f rehearsal\docker-compose.yml run --rm -T runner scripts/smoke_test.py --base-url http://app-prod:8000 --repeat 3 --fail-case knowledge_search --out evidence/smoke-g2.json  rc=1  2.78s
+   ☑ 预期失败（已按预案处置） 
+== G2 G2 冒烟与部署自检 Go/No-Go（本场景判为 No-Go）
+   ☑ 预期失败（已按预案处置） evidence/smoke-g2.json result=FAIL
+== R1 网关权重回切试运行（100%）
+   $ -f rehearsal\docker-compose.yml run --rm -T runner ops/gateway_cutover.py --to trial --weight 100 --out evidence/rollback-cutover.json  rc=0  2.94s
+   ☑ 通过 
+== R2 生产应用回退到上一版本镜像
+   $ -f rehearsal\docker-compose.yml up -d --no-deps --force-recreate app-prod  rc=0  1.46s
+   $ -f rehearsal\docker-compose.yml run --rm -T runner scripts/postdeploy_check.py --base-url http://app-prod:8000 --expected-tag v0.9.3 --out evidence/rollback-postdeploy.json  rc=0  3.21s
+   ☑ 通过 
+== R3 生产库 schema 回退（alembic downgrade）
+   $ -f rehearsal\docker-compose.yml run --rm -T --entrypoint alembic runner -c rehearsal/alembic.ini -x env=prod downgrade 0001_initial  rc=0  3.03s
+   ☑ 通过 
+== R4 生产库数据校正并二次核对
+   $ -f rehearsal\docker-compose.yml run --rm -T runner scripts/resync_prod.py --confirm --out evidence/resync-prod.json  rc=0  2.86s
+   $ -f rehearsal\docker-compose.yml run --rm -T runner scripts/reconcile.py --strict --tables members,registrations,opportunities --out evidence/reconcile-rollback.json  rc=0  2.92s
+   ☑ 通过 
+== R5 解除试运行库写入冻结
+   $ -f rehearsal\docker-compose.yml run --rm -T runner ops/freeze.py --off --env trial --out evidence/unfreeze.json  rc=0  3.0s
+   ☑ 通过 
+== R6 回切后回归冒烟
+   $ -f rehearsal\docker-compose.yml run --rm -T runner scripts/smoke_test.py --base-url http://app-trial:8000 --repeat 1 --out evidence/smoke-rollback.json  rc=0  2.63s
+   ☑ 通过 
+== R7 回滚公告发布与记录登记
+   结论卡片: 回滚完成（G2 No-Go 后按预案执行）
+   ☑ 通过 
+场景 rollback 结果: PASS

@@ -1,0 +1,62 @@
+{
+  "base_url": "http://app-prod:8000",
+  "checked_at": "2026-12-08T05:30:05+00:00",
+  "expected_tag": "v1.0.0",
+  "checks": [
+    {
+      "check": "healthz",
+      "status": "PASS",
+      "http_code": 200,
+      "detail": "status=200 body={'status': 'ok', 'tag': 'v1.0.0', 'role': 'prod', 'db': True, 'redis': True}"
+    },
+    {
+      "check": "build_tag",
+      "status": "PASS",
+      "http_code": null,
+      "detail": "tag=v1.0.0 expected=v1.0.0 role=prod"
+    },
+    {
+      "check": "maintenance_page",
+      "status": "PASS",
+      "http_code": 503,
+      "detail": "status=503 body='<!doctype html><html lang=\"zh-CN\"><head>'"
+    },
+    {
+      "check": "maintenance_api_isolated",
+      "status": "PASS",
+      "http_code": 503,
+      "detail": "status=503"
+    },
+    {
+      "check": "fixtures",
+      "status": "PASS",
+      "http_code": 200,
+      "detail": "status=200 member=609851d4-68de-56e0-b57c-5ee096b2ced3"
+    },
+    {
+      "check": "probe_write",
+      "status": "PASS",
+      "http_code": 201,
+      "detail": "status=201 wanted=(201,)"
+    },
+    {
+      "check": "counts",
+      "status": "PASS",
+      "http_code": 200,
+      "detail": "status=200 members=57"
+    },
+    {
+      "check": "alembic_revision",
+      "status": "PASS",
+      "http_code": null,
+      "detail": "revision=0003_switch_events head=0003_switch_events"
+    },
+    {
+      "check": "schema_objects",
+      "status": "PASS",
+      "http_code": null,
+      "detail": "new_tables_present=2"
+    }
+  ],
+  "result": "PASS"
+}

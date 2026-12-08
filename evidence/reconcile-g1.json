@@ -1,0 +1,161 @@
+{
+  "source": "postgresql+psycopg://postgres:***@db:5432/claw2918_trial",
+  "target": "postgresql+psycopg://postgres:***@db:5432/claw2918_prod",
+  "strict": true,
+  "tables": [
+    {
+      "table": "users",
+      "source": {
+        "count": 6,
+        "deleted": 0,
+        "checksum": "1c369f5a039c3027610907df6b9029676a2bd1eca486a75428ee9a3e8d116e79",
+        "money": {},
+        "max_updated_at": "2026-12-01T01:00:00+00:00"
+      },
+      "target": {
+        "count": 6,
+        "deleted": 0,
+        "checksum": "1c369f5a039c3027610907df6b9029676a2bd1eca486a75428ee9a3e8d116e79",
+        "money": {},
+        "max_updated_at": "2026-12-01T01:00:00+00:00"
+      },
+      "diffs": [],
+      "ok": true
+    },
+    {
+      "table": "members",
+      "source": {
+        "count": 60,
+        "deleted": 3,
+        "checksum": "209e7c2b9bd1f6ef6dfde70d3f0d6df8694dde9069cf28c489ff1dd33c7791ac",
+        "money": {},
+        "max_updated_at": "2026-12-07T19:05:00+00:00"
+      },
+      "target": {
+        "count": 60,
+        "deleted": 3,
+        "checksum": "209e7c2b9bd1f6ef6dfde70d3f0d6df8694dde9069cf28c489ff1dd33c7791ac",
+        "money": {},
+        "max_updated_at": "2026-12-07T19:05:00+00:00"
+      },
+      "diffs": [],
+      "ok": true
+    },
+    {
+      "table": "events",
+      "source": {
+        "count": 8,
+        "deleted": 0,
+        "checksum": "01d28b40b3e59d7c501fac91e8ee979d38af2b297f02b46651e7c124d5a5103f",
+        "money": {
+          "fee_cents": 89200
+        },
+        "max_updated_at": "2026-12-01T01:00:00+00:00"
+      },
+      "target": {
+        "count": 8,
+        "deleted": 0,
+        "checksum": "01d28b40b3e59d7c501fac91e8ee979d38af2b297f02b46651e7c124d5a5103f",
+        "money": {
+          "fee_cents": 89200
+        },
+        "max_updated_at": "2026-12-01T01:00:00+00:00"
+      },
+      "diffs": [],
+      "ok": true
+    },
+    {
+      "table": "registrations",
+      "source": {
+        "count": 46,
+        "deleted": 2,
+        "checksum": "db994320cef750add29cb4c67c6c11c39a3221b93bef929d53b05fa34f796e5c",
+        "money": {
+          "fee_cents": 911400
+        },
+        "max_updated_at": "2026-12-07T19:05:00+00:00"
+      },
+      "target": {
+        "count": 46,
+        "deleted": 2,
+        "checksum": "db994320cef750add29cb4c67c6c11c39a3221b93bef929d53b05fa34f796e5c",
+        "money": {
+          "fee_cents": 911400
+        },
+        "max_updated_at": "2026-12-07T19:05:00+00:00"
+      },
+      "diffs": [],
+      "ok": true
+    },
+    {
+      "table": "opportunities",
+      "source": {
+        "count": 30,
+        "deleted": 0,
+        "checksum": "1f6c7ecd7818443237d4aa9dcdc6782e24240bbfecf5b7cc7809691a9ea912cc",
+        "money": {
+          "amount_cents": 13400000
+        },
+        "max_updated_at": "2026-12-07T19:05:00+00:00"
+      },
+      "target": {
+        "count": 30,
+        "deleted": 0,
+        "checksum": "1f6c7ecd7818443237d4aa9dcdc6782e24240bbfecf5b7cc7809691a9ea912cc",
+        "money": {
+          "amount_cents": 13400000
+        },
+        "max_updated_at": "2026-12-07T19:05:00+00:00"
+      },
+      "diffs": [],
+      "ok": true
+    },
+    {
+      "table": "kb_documents",
+      "source": {
+        "count": 33,
+        "deleted": 0,
+        "checksum": "e6a6dbead67b9829db60709aade070ff98c1c5b091d88ff9089e6ca746a75990",
+        "money": {},
+        "max_updated_at": "2026-12-07T19:05:00+00:00"
+      },
+      "target": {
+        "count": 33,
+        "deleted": 0,
+        "checksum": "e6a6dbead67b9829db60709aade070ff98c1c5b091d88ff9089e6ca746a75990",
+        "money": {},
+        "max_updated_at": "2026-12-07T19:05:00+00:00"
+      },
+      "diffs": [],
+      "ok": true
+    },
+    {
+      "table": "miniapp_sessions",
+      "source": {
+        "count": 14,
+        "deleted": 0,
+        "checksum": "0778a5aea50e033887eb48dc635172b994d43b38f06db6fc328b056344ce858d",
+        "money": {},
+        "max_updated_at": "2026-12-07T19:05:00+00:00"
+      },
+      "target": {
+        "count": 14,
+        "deleted": 0,
+        "checksum": "0778a5aea50e033887eb48dc635172b994d43b38f06db6fc328b056344ce858d",
+        "money": {},
+        "max_updated_at": "2026-12-07T19:05:00+00:00"
+      },
+      "diffs": [],
+      "ok": true
+    }
+  ],
+  "total_diff": 0,
+  "fk_orphans": {
+    "registrations.event_id->events": 0,
+    "registrations.member_id->members": 0,
+    "opportunities.member_id->members": 0
+  },
+  "injected_diff": null,
+  "checked_at": "2026-12-08T05:29:57+00:00",
+  "result": "PASS"
+}

@@ -1,0 +1,68 @@
+{
+  "base_url": "http://app-prod:8000",
+  "rows": [
+    {
+      "role": "CM",
+      "item": "变更单与时间线",
+      "status": "READY",
+      "detail": "docs/timeline.yaml"
+    },
+    {
+      "role": "RM",
+      "item": "生产镜像标签",
+      "status": "READY",
+      "detail": "healthz=200 tag=v0.9.3"
+    },
+    {
+      "role": "SRE",
+      "item": "网关与路由表",
+      "status": "READY",
+      "detail": "gateway healthz=200"
+    },
+    {
+      "role": "DBA",
+      "item": "数据库预检脚本",
+      "status": "READY",
+      "detail": "scripts/precheck_db.py"
+    },
+    {
+      "role": "BE",
+      "item": "回滚包构建脚本",
+      "status": "READY",
+      "detail": "ops/build_rollback_pack.py"
+    },
+    {
+      "role": "FE",
+      "item": "试运行环境版本",
+      "status": "READY",
+      "detail": "trial tag=v0.9.3"
+    },
+    {
+      "role": "MP",
+      "item": "小程序会话服务（探针只读）",
+      "status": "READY",
+      "detail": "stats=200"
+    },
+    {
+      "role": "QA",
+      "item": "冒烟脚本与判据",
+      "status": "READY",
+      "detail": "scripts/smoke_test.py + docs/GO-NOGO.md"
+    },
+    {
+      "role": "COMMS",
+      "item": "公告与维护页文案",
+      "status": "READY",
+      "detail": "docs/COMMUNICATION.md"
+    },
+    {
+      "role": "BIZ",
+      "item": "业务验收口径",
+      "status": "READY",
+      "detail": "docs/GO-NOGO.md 漏斗门槛"
+    }
+  ],
+  "ready": 10,
+  "total": 10,
+  "result": "PASS"
+}

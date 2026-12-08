@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+evidence/*.log
+!evidence/rehearsal-run.log
+.env
+.DS_Store

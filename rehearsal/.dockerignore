@@ -1,0 +1,7 @@
+.git
+evidence
+tools
+tests
+docs
+*.zip
+__pycache__

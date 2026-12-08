@@ -1,0 +1,44 @@
+{
+  "database": "postgresql+psycopg://postgres:***@db:5432/claw2918_trial",
+  "server_version": "16.16 (Debian 16.16-1.pgdg12+1)",
+  "checked_at": "2026-12-08T05:29:47+00:00",
+  "checks": [
+    {
+      "id": "long_transactions",
+      "value": 0,
+      "threshold": 0,
+      "ok": true
+    },
+    {
+      "id": "connection_ratio",
+      "value": 0.03,
+      "threshold": 0.7,
+      "ok": true,
+      "detail": "active=1 total=3 max=100"
+    },
+    {
+      "id": "replication_lag_seconds",
+      "value": 0.0,
+      "threshold": 5,
+      "ok": true,
+      "detail": "replicas=0"
+    },
+    {
+      "id": "lock_waits",
+      "value": 0,
+      "threshold": 0,
+      "ok": true
+    },
+    {
+      "id": "table_counts",
+      "value": {
+        "members": 60,
+        "registrations": 46,
+        "opportunities": 30
+      },
+      "threshold": 0,
+      "ok": true
+    }
+  ],
+  "result": "PASS"
+}

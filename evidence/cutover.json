@@ -1,0 +1,22 @@
+{
+  "action": "cutover_to_prod",
+  "route": {
+    "prod": 100,
+    "trial": 0
+  },
+  "observed": {
+    "prod": 6,
+    "trial": 0
+  },
+  "samples": 6,
+  "http_codes": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "at": "2026-12-08T05:25:33+00:00",
+  "result": "PASS"
+}

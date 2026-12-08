@@ -1,0 +1,13 @@
+{
+  "captured_at": "2026-12-08T05:29:21+00:00",
+  "database": "postgresql+psycopg://postgres:***@db:5432/claw2918_prod",
+  "alembic_revision": "0001_initial",
+  "tables": {
+    "members": 57,
+    "events": 8,
+    "registrations": 40,
+    "opportunities": 25,
+    "kb_documents": 30,
+    "miniapp_sessions": 12
+  }
+}

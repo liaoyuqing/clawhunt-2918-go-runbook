@@ -1,0 +1,53 @@
+# 生产拓扑对接点（示例编排，不含真实凭据；凭据由部署平台注入环境变量）
+# 与演练环境的差异：数据库为托管实例、应用多副本、网关为外部负载均衡/DNS。
+name: member-platform
+
+x-app: &app
+  image: registry.example.internal/member-platform/app:${APP_TAG:?APP_TAG must be set}
+  environment:
+    CLAW_DB_URL: ${APP_DB_URL:?APP_DB_URL must be set}
+    CLAW_REDIS_URL: ${APP_REDIS_URL:?APP_REDIS_URL must be set}
+    CLAW_SECRET_KEY: ${APP_SECRET_KEY:?APP_SECRET_KEY must be set}
+    CLAW_PROBE_TOKEN: ${PROBE_TOKEN:?PROBE_TOKEN must be set}
+    CLAW_BUILD_TAG: ${APP_TAG:?APP_TAG must be set}
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+    interval: 10s
+    timeout: 5s
+    retries: 6
+    start_period: 30s
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: "50m"
+      max-file: "5"
+
+services:
+  app:
+    <<: *app
+    deploy:
+      replicas: 2
+      update_config:
+        order: start-first
+        parallelism: 1
+        delay: 15s
+      rollback_config:
+        order: stop-first
+    ports:
+      - "8000:8000"
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "app.worker"]
+    deploy:
+      replicas: 2
+    depends_on:
+      app:
+        condition: service_healthy
+
+  migrate:
+    <<: *app
+    command: ["alembic", "-c", "alembic.ini", "-x", "env=prod", "upgrade", "head"]
+    profiles: ["migrate"]
+    restart: "no"

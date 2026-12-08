@@ -1,0 +1,1268 @@
+{
+  "total": 252,
+  "passed": 252,
+  "failed": 0,
+  "results": [
+    {
+      "id": "window.span",
+      "ok": true,
+      "detail": "02:00-06:00 span=240 declared=240"
+    },
+    {
+      "id": "window.limit",
+      "ok": true,
+      "detail": "minutes=240 max=240"
+    },
+    {
+      "id": "window.t_zero",
+      "ok": true,
+      "detail": "t_zero=03:00"
+    },
+    {
+      "id": "steps.count",
+      "ok": true,
+      "detail": "count=15"
+    },
+    {
+      "id": "S01.duration",
+      "ok": true,
+      "detail": "02:00-02:10 = 10min declared=10"
+    },
+    {
+      "id": "S01.fields",
+      "ok": true,
+      "detail": "role/command/success/failure all present"
+    },
+    {
+      "id": "S01.inside_window",
+      "ok": true,
+      "detail": "02:00-02:10"
+    },
+    {
+      "id": "S01.order",
+      "ok": true,
+      "detail": "start=02:00 previous_end=120"
+    },
+    {
+      "id": "S01.phase",
+      "ok": true,
+      "detail": "phase=P0"
+    },
+    {
+      "id": "S02.duration",
+      "ok": true,
+      "detail": "02:10-02:20 = 10min declared=10"
+    },
+    {
+      "id": "S02.fields",
+      "ok": true,
+      "detail": "role/command/success/failure all present"
+    },
+    {
+      "id": "S02.inside_window",
+      "ok": true,
+      "detail": "02:10-02:20"
+    },
+    {
+      "id": "S02.order",
+      "ok": true,
+      "detail": "start=02:10 previous_end=130"
+    },
+    {
+      "id": "S02.phase",
+      "ok": true,
+      "detail": "phase=P0"
+    },
+    {
+      "id": "S03.duration",
+      "ok": true,
+      "detail": "02:20-02:30 = 10min declared=10"
+    },
+    {
+      "id": "S03.fields",
+      "ok": true,
+      "detail": "role/command/success/failure all present"
+    },
+    {
+      "id": "S03.inside_window",
+      "ok": true,
+      "detail": "02:20-02:30"
+    },
+    {
+      "id": "S03.order",
+      "ok": true,
+      "detail": "start=02:20 previous_end=140"
+    },
+    {
+      "id": "S03.phase",
+      "ok": true,
+      "detail": "phase=P0"
+    },
+    {
+      "id": "S04.duration",
+      "ok": true,
+      "detail": "02:30-02:40 = 10min declared=10"
+    },
+    {
+      "id": "S04.fields",
+      "ok": true,
+      "detail": "role/command/success/failure all present"
+    },
+    {
+      "id": "S04.inside_window",
+      "ok": true,
+      "detail": "02:30-02:40"
+    },
+    {
+      "id": "S04.order",
+      "ok": true,
+      "detail": "start=02:30 previous_end=150"
+    },
+    {
+      "id": "S04.phase",
+      "ok": true,
+      "detail": "phase=P0"
+    },
+    {
+      "id": "S05.duration",
+      "ok": true,
+      "detail": "02:40-02:50 = 10min declared=10"
+    },
+    {
+      "id": "S05.fields",
+      "ok": true,
+      "detail": "role/command/success/failure all present"
+    },
+    {
+      "id": "S05.inside_window",
+      "ok": true,
+      "detail": "02:40-02:50"
+    },
+    {
+      "id": "S05.order",
+      "ok": true,
+      "detail": "start=02:40 previous_end=160"
+    },
+    {
+      "id": "S05.phase",
+      "ok": true,
+      "detail": "phase=P0"
+    },
+    {
+      "id": "S06.duration",
+      "ok": true,
+      "detail": "03:00-03:10 = 10min declared=10"
+    },
+    {
+      "id": "S06.fields",
+      "ok": true,
+      "detail": "role/command/success/failure all present"
+    },
+    {
+      "id": "S06.inside_window",
+      "ok": true,
+      "detail": "03:00-03:10"
+    },
+    {
+      "id": "S06.order",
+      "ok": true,
+      "detail": "start=03:00 previous_end=170"
+    },
+    {
+      "id": "S06.phase",
+      "ok": true,
+      "detail": "phase=P1"
+    },
+    {
+      "id": "S07.duration",
+      "ok": true,
+      "detail": "03:10-03:35 = 25min declared=25"
+    },
+    {
+      "id": "S07.fields",
+      "ok": true,
+      "detail": "role/command/success/failure all present"
+    },
+    {
+      "id": "S07.inside_window",
+      "ok": true,
+      "detail": "03:10-03:35"
+    },
+    {
+      "id": "S07.order",
+      "ok": true,
+      "detail": "start=03:10 previous_end=190"
+    },
+    {
+      "id": "S07.phase",
+      "ok": true,
+      "detail": "phase=P1"
+    },
+    {
+      "id": "S08.duration",
+      "ok": true,
+      "detail": "03:40-03:50 = 10min declared=10"
+    },
+    {
+      "id": "S08.fields",
+      "ok": true,
+      "detail": "role/command/success/failure all present"
+    },
+    {
+      "id": "S08.inside_window",
+      "ok": true,
+      "detail": "03:40-03:50"
+    },
+    {
+      "id": "S08.order",
+      "ok": true,
+      "detail": "start=03:40 previous_end=215"
+    },
+    {
+      "id": "S08.phase",
+      "ok": true,
+      "detail": "phase=P1"
+    },
+    {
+      "id": "S09.duration",
+      "ok": true,
+      "detail": "04:00-04:20 = 20min declared=20"
+    },
+    {
+      "id": "S09.fields",
+      "ok": true,
+      "detail": "role/command/success/failure all present"
+    },
+    {
+      "id": "S09.inside_window",
+      "ok": true,
+      "detail": "04:00-04:20"
+    },
+    {
+      "id": "S09.order",
+      "ok": true,
+      "detail": "start=04:00 previous_end=230"
+    },
+    {
+      "id": "S09.phase",
+      "ok": true,
+      "detail": "phase=P2"
+    },
+    {
+      "id": "S10.duration",
+      "ok": true,
+      "detail": "04:20-04:30 = 10min declared=10"
+    },
+    {
+      "id": "S10.fields",
+      "ok": true,
+      "detail": "role/command/success/failure all present"
+    },
+    {
+      "id": "S10.inside_window",
+      "ok": true,
+      "detail": "04:20-04:30"
+    },
+    {
+      "id": "S10.order",
+      "ok": true,
+      "detail": "start=04:20 previous_end=260"
+    },
+    {
+      "id": "S10.phase",
+      "ok": true,
+      "detail": "phase=P2"
+    },
+    {
+      "id": "S11.duration",
+      "ok": true,
+      "detail": "04:30-04:45 = 15min declared=15"
+    },
+    {
+      "id": "S11.fields",
+      "ok": true,
+      "detail": "role/command/success/failure all present"
+    },
+    {
+      "id": "S11.inside_window",
+      "ok": true,
+      "detail": "04:30-04:45"
+    },
+    {
+      "id": "S11.order",
+      "ok": true,
+      "detail": "start=04:30 previous_end=270"
+    },
+    {
+      "id": "S11.phase",
+      "ok": true,
+      "detail": "phase=P2"
+    },
+    {
+      "id": "S12.duration",
+      "ok": true,
+      "detail": "04:50-04:55 = 5min declared=5"
+    },
+    {
+      "id": "S12.fields",
+      "ok": true,
+      "detail": "role/command/success/failure all present"
+    },
+    {
+      "id": "S12.inside_window",
+      "ok": true,
+      "detail": "04:50-04:55"
+    },
+    {
+      "id": "S12.order",
+      "ok": true,
+      "detail": "start=04:50 previous_end=285"
+    },
+    {
+      "id": "S12.phase",
+      "ok": true,
+      "detail": "phase=P3"
+    },
+    {
+      "id": "S13.duration",
+      "ok": true,
+      "detail": "04:55-05:25 = 30min declared=30"
+    },
+    {
+      "id": "S13.fields",
+      "ok": true,
+      "detail": "role/command/success/failure all present"
+    },
+    {
+      "id": "S13.inside_window",
+      "ok": true,
+      "detail": "04:55-05:25"
+    },
+    {
+      "id": "S13.order",
+      "ok": true,
+      "detail": "start=04:55 previous_end=295"
+    },
+    {
+      "id": "S13.phase",
+      "ok": true,
+      "detail": "phase=P3"
+    },
+    {
+      "id": "S14.duration",
+      "ok": true,
+      "detail": "05:30-05:40 = 10min declared=10"
+    },
+    {
+      "id": "S14.fields",
+      "ok": true,
+      "detail": "role/command/success/failure all present"
+    },
+    {
+      "id": "S14.inside_window",
+      "ok": true,
+      "detail": "05:30-05:40"
+    },
+    {
+      "id": "S14.order",
+      "ok": true,
+      "detail": "start=05:30 previous_end=325"
+    },
+    {
+      "id": "S14.phase",
+      "ok": true,
+      "detail": "phase=P3"
+    },
+    {
+      "id": "S15.duration",
+      "ok": true,
+      "detail": "05:40-05:50 = 10min declared=10"
+    },
+    {
+      "id": "S15.fields",
+      "ok": true,
+      "detail": "role/command/success/failure all present"
+    },
+    {
+      "id": "S15.inside_window",
+      "ok": true,
+      "detail": "05:40-05:50"
+    },
+    {
+      "id": "S15.order",
+      "ok": true,
+      "detail": "start=05:40 previous_end=340"
+    },
+    {
+      "id": "S15.phase",
+      "ok": true,
+      "detail": "phase=P3"
+    },
+    {
+      "id": "decisions.count",
+      "ok": true,
+      "detail": "ids=['G1', 'G2', 'G3']"
+    },
+    {
+      "id": "G1.roles",
+      "ok": true,
+      "detail": "owner=数据库管理员 DBA approver=发布经理（双签放行） veto=变更经理"
+    },
+    {
+      "id": "G1.criteria",
+      "ok": true,
+      "detail": "count=6"
+    },
+    {
+      "id": "G1.quantified",
+      "ok": true,
+      "detail": "every criterion contains a number + unit"
+    },
+    {
+      "id": "G1.window",
+      "ok": true,
+      "detail": "at=03:55"
+    },
+    {
+      "id": "G2.roles",
+      "ok": true,
+      "detail": "owner=测试负责人 QA approver=发布经理（双签放行） veto=变更经理"
+    },
+    {
+      "id": "G2.criteria",
+      "ok": true,
+      "detail": "count=6"
+    },
+    {
+      "id": "G2.quantified",
+      "ok": true,
+      "detail": "every criterion contains a number + unit"
+    },
+    {
+      "id": "G2.window",
+      "ok": true,
+      "detail": "at=04:45"
+    },
+    {
+      "id": "G3.roles",
+      "ok": true,
+      "detail": "owner=变更经理 approver=业务验收代表（共同签字） veto=变更经理一票否决"
+    },
+    {
+      "id": "G3.criteria",
+      "ok": true,
+      "detail": "count=6"
+    },
+    {
+      "id": "G3.quantified",
+      "ok": true,
+      "detail": "every criterion contains a number + unit"
+    },
+    {
+      "id": "G3.window",
+      "ok": true,
+      "detail": "at=05:25"
+    },
+    {
+      "id": "rollback.steps",
+      "ok": true,
+      "detail": "count=7"
+    },
+    {
+      "id": "rollback.total",
+      "ok": true,
+      "detail": "sum=18 declared=18"
+    },
+    {
+      "id": "rollback.fits_buffer",
+      "ok": true,
+      "detail": "rollback=18 buffer=60"
+    },
+    {
+      "id": "R1.fields",
+      "ok": true,
+      "detail": "路由回切"
+    },
+    {
+      "id": "R2.fields",
+      "ok": true,
+      "detail": "回退应用版本"
+    },
+    {
+      "id": "R3.fields",
+      "ok": true,
+      "detail": "回退数据库结构"
+    },
+    {
+      "id": "R4.fields",
+      "ok": true,
+      "detail": "数据一致性校正"
+    },
+    {
+      "id": "R5.fields",
+      "ok": true,
+      "detail": "解冻试运行写入"
+    },
+    {
+      "id": "R6.fields",
+      "ok": true,
+      "detail": "回滚后回归"
+    },
+    {
+      "id": "R7.fields",
+      "ok": true,
+      "detail": "公告与登记"
+    },
+    {
+      "id": "buffer.minutes",
+      "ok": true,
+      "detail": "05:00-06:00 = 60min declared=60"
+    },
+    {
+      "id": "buffer.inside_window",
+      "ok": true,
+      "detail": "buffer_end=06:00 window_end=06:00"
+    },
+    {
+      "id": "runbook.section.文档信息",
+      "ok": true,
+      "detail": "heading 文档信息"
+    },
+    {
+      "id": "runbook.section.适用范围",
+      "ok": true,
+      "detail": "heading 适用范围"
+    },
+    {
+      "id": "runbook.section.角色分工",
+      "ok": true,
+      "detail": "heading 角色分工"
+    },
+    {
+      "id": "runbook.section.切换窗口与时间线",
+      "ok": true,
+      "detail": "heading 切换窗口与时间线"
+    },
+    {
+      "id": "runbook.section.逐步操作",
+      "ok": true,
+      "detail": "heading 逐步操作"
+    },
+    {
+      "id": "runbook.section.Go / No-Go 决策点",
+      "ok": true,
+      "detail": "heading Go / No-Go 决策点"
+    },
+    {
+      "id": "runbook.section.回滚预案",
+      "ok": true,
+      "detail": "heading 回滚预案"
+    },
+    {
+      "id": "runbook.section.沟通模板",
+      "ok": true,
+      "detail": "heading 沟通模板"
+    },
+    {
+      "id": "runbook.section.打勾记录表模板",
+      "ok": true,
+      "detail": "heading 打勾记录表模板"
+    },
+    {
+      "id": "runbook.section.演练结论",
+      "ok": true,
+      "detail": "heading 演练结论"
+    },
+    {
+      "id": "runbook.steps.count",
+      "ok": true,
+      "detail": "rows=15 timeline=15"
+    },
+    {
+      "id": "runbook.steps.ids",
+      "ok": true,
+      "detail": "ids=['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09', 'S10', 'S11', 'S12', 'S13', 'S14', 'S15']"
+    },
+    {
+      "id": "S01.columns",
+      "ok": true,
+      "detail": "cells=10"
+    },
+    {
+      "id": "S01.duration",
+      "ok": true,
+      "detail": "declared=10 yaml=10"
+    },
+    {
+      "id": "S01.role",
+      "ok": true,
+      "detail": "发布经理（备岗：变更经理）"
+    },
+    {
+      "id": "S01.command",
+      "ok": true,
+      "detail": "群内点名 9 角色；勾选就位清单（沟通群、监控大屏、值班表、回滚包目录、跳板机）"
+    },
+    {
+      "id": "S01.success",
+      "ok": true,
+      "detail": "9 角色回复「就位+姓名」；6 块面板无 NO DATA；回滚包 sha256 "
+    },
+    {
+      "id": "S01.failure",
+      "ok": true,
+      "detail": "角色缺位 10 分钟内启用备岗；回滚包缺失或校验不符 → No-Go，按模板 B"
+    },
+    {
+      "id": "S01.tick",
+      "ok": true,
+      "detail": "tick=☐"
+    },
+    {
+      "id": "S01.actual_time",
+      "ok": true,
+      "detail": "actual=待填"
+    },
+    {
+      "id": "S02.columns",
+      "ok": true,
+      "detail": "cells=10"
+    },
+    {
+      "id": "S02.duration",
+      "ok": true,
+      "detail": "declared=10 yaml=10"
+    },
+    {
+      "id": "S02.role",
+      "ok": true,
+      "detail": "值班运维（后端负责人）"
+    },
+    {
+      "id": "S02.command",
+      "ok": true,
+      "detail": "`python ops/verify_rollback_pack.py --ma"
+    },
+    {
+      "id": "S02.success",
+      "ok": true,
+      "detail": "退出码 0；prev 镜像 digest 可拉；DB 结构快照可读；7 个回滚脚"
+    },
+    {
+      "id": "S02.failure",
+      "ok": true,
+      "detail": "15 分钟内从制品库重取；仍失败 → No-Go（无回滚包不得切换）"
+    },
+    {
+      "id": "S02.tick",
+      "ok": true,
+      "detail": "tick=☐"
+    },
+    {
+      "id": "S02.actual_time",
+      "ok": true,
+      "detail": "actual=待填"
+    },
+    {
+      "id": "S03.columns",
+      "ok": true,
+      "detail": "cells=10"
+    },
+    {
+      "id": "S03.duration",
+      "ok": true,
+      "detail": "declared=10 yaml=10"
+    },
+    {
+      "id": "S03.role",
+      "ok": true,
+      "detail": "值班运维"
+    },
+    {
+      "id": "S03.command",
+      "ok": true,
+      "detail": "`python scripts/baseline_snapshot.py --r"
+    },
+    {
+      "id": "S03.success",
+      "ok": true,
+      "detail": "采集点 5 个；5xx 率 = 0；P95 ≤ 800ms；队列积压 < 100"
+    },
+    {
+      "id": "S03.failure",
+      "ok": true,
+      "detail": "先排查 15 分钟；未恢复 → No-Go（基线不可信则无法判断劣化）"
+    },
+    {
+      "id": "S03.tick",
+      "ok": true,
+      "detail": "tick=☐"
+    },
+    {
+      "id": "S03.actual_time",
+      "ok": true,
+      "detail": "actual=待填"
+    },
+    {
+      "id": "S04.columns",
+      "ok": true,
+      "detail": "cells=10"
+    },
+    {
+      "id": "S04.duration",
+      "ok": true,
+      "detail": "declared=10 yaml=10"
+    },
+    {
+      "id": "S04.role",
+      "ok": true,
+      "detail": "运营沟通（工作台前端）"
+    },
+    {
+      "id": "S04.command",
+      "ok": true,
+      "detail": "`python ops/maintenance.py --on --reason"
+    },
+    {
+      "id": "S04.success",
+      "ok": true,
+      "detail": "工作台/官网/小程序均返回维护页（503 + 维护文案 + 预计恢复时间）；公告"
+    },
+    {
+      "id": "S04.failure",
+      "ok": true,
+      "detail": "维护页未生效 → `--off` 回退查网关；15 分钟未恢复则推迟窗口"
+    },
+    {
+      "id": "S04.tick",
+      "ok": true,
+      "detail": "tick=☐"
+    },
+    {
+      "id": "S04.actual_time",
+      "ok": true,
+      "detail": "actual=待填"
+    },
+    {
+      "id": "S05.columns",
+      "ok": true,
+      "detail": "cells=10"
+    },
+    {
+      "id": "S05.duration",
+      "ok": true,
+      "detail": "declared=10 yaml=10"
+    },
+    {
+      "id": "S05.role",
+      "ok": true,
+      "detail": "DBA"
+    },
+    {
+      "id": "S05.command",
+      "ok": true,
+      "detail": "`python scripts/precheck_db.py --db tria"
+    },
+    {
+      "id": "S05.success",
+      "ok": true,
+      "detail": "运行超 60s 的事务 = 0；复制延迟 < 5s；WAL 保留 < 20%；无"
+    },
+    {
+      "id": "S05.failure",
+      "ok": true,
+      "detail": "长事务用 pg_terminate_backend 清理后重跑（≤10 分钟）；"
+    },
+    {
+      "id": "S05.tick",
+      "ok": true,
+      "detail": "tick=☐"
+    },
+    {
+      "id": "S05.actual_time",
+      "ok": true,
+      "detail": "actual=待填"
+    },
+    {
+      "id": "S06.columns",
+      "ok": true,
+      "detail": "cells=10"
+    },
+    {
+      "id": "S06.duration",
+      "ok": true,
+      "detail": "declared=10 yaml=10"
+    },
+    {
+      "id": "S06.role",
+      "ok": true,
+      "detail": "后端负责人（值班运维）"
+    },
+    {
+      "id": "S06.command",
+      "ok": true,
+      "detail": "`python ops/freeze.py --on --env trial -"
+    },
+    {
+      "id": "S06.success",
+      "ok": true,
+      "detail": "3 个写接口全部 423 Locked；只读接口 200；冻结审计日志 1 条；"
+    },
+    {
+      "id": "S06.failure",
+      "ok": true,
+      "detail": "写接口仍 200 → 立即停止切换、恢复未冻结并排查 15 分钟；超时 No-G"
+    },
+    {
+      "id": "S06.tick",
+      "ok": true,
+      "detail": "tick=☐"
+    },
+    {
+      "id": "S06.actual_time",
+      "ok": true,
+      "detail": "actual=待填"
+    },
+    {
+      "id": "S07.columns",
+      "ok": true,
+      "detail": "cells=10"
+    },
+    {
+      "id": "S07.duration",
+      "ok": true,
+      "detail": "declared=25 yaml=25"
+    },
+    {
+      "id": "S07.role",
+      "ok": true,
+      "detail": "DBA"
+    },
+    {
+      "id": "S07.command",
+      "ok": true,
+      "detail": "`python scripts/migrate_delta.py --sourc"
+    },
+    {
+      "id": "S07.success",
+      "ok": true,
+      "detail": "退出码 0；7 张表增量行数与源端一致；error 0、skip 0、重试 0、"
+    },
+    {
+      "id": "S07.failure",
+      "ok": true,
+      "detail": "单表失败按表重试 1 次（幂等 upsert）；仍失败 → 放弃增量回滚到未迁移"
+    },
+    {
+      "id": "S07.tick",
+      "ok": true,
+      "detail": "tick=☐"
+    },
+    {
+      "id": "S07.actual_time",
+      "ok": true,
+      "detail": "actual=待填"
+    },
+    {
+      "id": "S08.columns",
+      "ok": true,
+      "detail": "cells=10"
+    },
+    {
+      "id": "S08.duration",
+      "ok": true,
+      "detail": "declared=10 yaml=10"
+    },
+    {
+      "id": "S08.role",
+      "ok": true,
+      "detail": "DBA"
+    },
+    {
+      "id": "S08.command",
+      "ok": true,
+      "detail": "`python scripts/reconcile.py --strict --"
+    },
+    {
+      "id": "S08.success",
+      "ok": true,
+      "detail": "总差异 = 0：逐表计数差 0、校验和差 0、金额合计差 0 分、软删除计数差 "
+    },
+    {
+      "id": "S08.failure",
+      "ok": true,
+      "detail": "任一差异 ≠ 0 → 导出前 20 行主键到 evidence/diff-g1."
+    },
+    {
+      "id": "S08.tick",
+      "ok": true,
+      "detail": "tick=☐"
+    },
+    {
+      "id": "S08.actual_time",
+      "ok": true,
+      "detail": "actual=待填"
+    },
+    {
+      "id": "S09.columns",
+      "ok": true,
+      "detail": "cells=10"
+    },
+    {
+      "id": "S09.duration",
+      "ok": true,
+      "detail": "declared=20 yaml=20"
+    },
+    {
+      "id": "S09.role",
+      "ok": true,
+      "detail": "值班运维（后端负责人）"
+    },
+    {
+      "id": "S09.command",
+      "ok": true,
+      "detail": "`APP_TAG=<release_tag> docker compose -f"
+    },
+    {
+      "id": "S09.success",
+      "ok": true,
+      "detail": "3/3 副本 ready；镜像 digest 与发布单一致；`alembic c"
+    },
+    {
+      "id": "S09.failure",
+      "ok": true,
+      "detail": "拉取失败用制品库缓存重试 1 次；alembic 失败 → downgrade "
+    },
+    {
+      "id": "S09.tick",
+      "ok": true,
+      "detail": "tick=☐"
+    },
+    {
+      "id": "S09.actual_time",
+      "ok": true,
+      "detail": "actual=待填"
+    },
+    {
+      "id": "S10.columns",
+      "ok": true,
+      "detail": "cells=10"
+    },
+    {
+      "id": "S10.duration",
+      "ok": true,
+      "detail": "declared=10 yaml=10"
+    },
+    {
+      "id": "S10.role",
+      "ok": true,
+      "detail": "值班运维"
+    },
+    {
+      "id": "S10.command",
+      "ok": true,
+      "detail": "`python scripts/postdeploy_check.py --ba"
+    },
+    {
+      "id": "S10.success",
+      "ok": true,
+      "detail": "9 项全绿：健康检查 200、版本 = 发布标签、维护页 503 含维护文案、匿"
+    },
+    {
+      "id": "S10.failure",
+      "ok": true,
+      "detail": "任一项失败 → 回退 prev tag（R2）并 G2 No-Go；仅版本号不符"
+    },
+    {
+      "id": "S10.tick",
+      "ok": true,
+      "detail": "tick=☐"
+    },
+    {
+      "id": "S10.actual_time",
+      "ok": true,
+      "detail": "actual=待填"
+    },
+    {
+      "id": "S11.columns",
+      "ok": true,
+      "detail": "cells=10"
+    },
+    {
+      "id": "S11.duration",
+      "ok": true,
+      "detail": "declared=15 yaml=15"
+    },
+    {
+      "id": "S11.role",
+      "ok": true,
+      "detail": "测试负责人（业务验收代表）"
+    },
+    {
+      "id": "S11.command",
+      "ok": true,
+      "detail": "`python scripts/smoke_test.py --base-url"
+    },
+    {
+      "id": "S11.success",
+      "ok": true,
+      "detail": "6/6 PASS：登录、会员档案、活动报名、商机流转、知识库检索、小程序认证；P"
+    },
+    {
+      "id": "S11.failure",
+      "ok": true,
+      "detail": "非幂等用例失败不重试，读类可重试 1 次；仍失败 → G2 No-Go 并 R1"
+    },
+    {
+      "id": "S11.tick",
+      "ok": true,
+      "detail": "tick=☐"
+    },
+    {
+      "id": "S11.actual_time",
+      "ok": true,
+      "detail": "actual=待填"
+    },
+    {
+      "id": "S12.columns",
+      "ok": true,
+      "detail": "cells=10"
+    },
+    {
+      "id": "S12.duration",
+      "ok": true,
+      "detail": "declared=5 yaml=5"
+    },
+    {
+      "id": "S12.role",
+      "ok": true,
+      "detail": "值班运维"
+    },
+    {
+      "id": "S12.command",
+      "ok": true,
+      "detail": "`python ops/gateway_cutover.py --to prod"
+    },
+    {
+      "id": "S12.success",
+      "ok": true,
+      "detail": "网关 100% 指向 prod（观测 x-gateway-upstream 全为"
+    },
+    {
+      "id": "S12.failure",
+      "ok": true,
+      "detail": "错误率上升 → 2 分钟内 `--to trial` 回切并观察 10 分钟；回"
+    },
+    {
+      "id": "S12.tick",
+      "ok": true,
+      "detail": "tick=☐"
+    },
+    {
+      "id": "S12.actual_time",
+      "ok": true,
+      "detail": "actual=待填"
+    },
+    {
+      "id": "S13.columns",
+      "ok": true,
+      "detail": "cells=10"
+    },
+    {
+      "id": "S13.duration",
+      "ok": true,
+      "detail": "declared=30 yaml=30"
+    },
+    {
+      "id": "S13.role",
+      "ok": true,
+      "detail": "值班运维 + 后端负责人"
+    },
+    {
+      "id": "S13.command",
+      "ok": true,
+      "detail": "`python scripts/observe.py --minutes 30 "
+    },
+    {
+      "id": "S13.success",
+      "ok": true,
+      "detail": "30 分钟内 5xx ≤ 0.1%、P95 ≤ 800ms、P1/P2 告警 0"
+    },
+    {
+      "id": "S13.failure",
+      "ok": true,
+      "detail": "任一阈值击穿 → G3 No-Go 并立即 R1；P1 告警（5xx > 5%）"
+    },
+    {
+      "id": "S13.tick",
+      "ok": true,
+      "detail": "tick=☐"
+    },
+    {
+      "id": "S13.actual_time",
+      "ok": true,
+      "detail": "actual=待填"
+    },
+    {
+      "id": "S14.columns",
+      "ok": true,
+      "detail": "cells=10"
+    },
+    {
+      "id": "S14.duration",
+      "ok": true,
+      "detail": "declared=10 yaml=10"
+    },
+    {
+      "id": "S14.role",
+      "ok": true,
+      "detail": "运营沟通 + 发布经理"
+    },
+    {
+      "id": "S14.command",
+      "ok": true,
+      "detail": "`python ops/maintenance.py --off`；发布上线公告"
+    },
+    {
+      "id": "S14.success",
+      "ok": true,
+      "detail": "三端维护页撤销且首页 200；公告 3 渠道成功；客服话术已下发；新入口逐个点开"
+    },
+    {
+      "id": "S14.failure",
+      "ok": true,
+      "detail": "撤销后出现 5xx → 重开维护页并 R1；公告失败 15 分钟内换备用渠道补发"
+    },
+    {
+      "id": "S14.tick",
+      "ok": true,
+      "detail": "tick=☐"
+    },
+    {
+      "id": "S14.actual_time",
+      "ok": true,
+      "detail": "actual=待填"
+    },
+    {
+      "id": "S15.columns",
+      "ok": true,
+      "detail": "cells=10"
+    },
+    {
+      "id": "S15.duration",
+      "ok": true,
+      "detail": "declared=10 yaml=10"
+    },
+    {
+      "id": "S15.role",
+      "ok": true,
+      "detail": "变更经理（发布经理）"
+    },
+    {
+      "id": "S15.command",
+      "ok": true,
+      "detail": "群内发布结论卡片（Go = 切换完成 / No-Go = 触发回滚）；写切换记录"
+    },
+    {
+      "id": "S15.success",
+      "ok": true,
+      "detail": "结论卡片发出且 9 角色确认；切换记录（含每步实际时间）归档；发布单状态=已上线"
+    },
+    {
+      "id": "S15.failure",
+      "ok": true,
+      "detail": "结论不明确或确认缺失 → 按保守原则判 No-Go，执行 R1，不带病上线"
+    },
+    {
+      "id": "S15.tick",
+      "ok": true,
+      "detail": "tick=☐"
+    },
+    {
+      "id": "S15.actual_time",
+      "ok": true,
+      "detail": "actual=待填"
+    },
+    {
+      "id": "runbook.G1.section",
+      "ok": true,
+      "detail": "### 5.1 G1"
+    },
+    {
+      "id": "runbook.G1.roles",
+      "ok": true,
+      "detail": "veto + decision role stated"
+    },
+    {
+      "id": "runbook.G1.criteria",
+      "ok": true,
+      "detail": "quantified rows=6"
+    },
+    {
+      "id": "runbook.G2.section",
+      "ok": true,
+      "detail": "### 5.2 G2"
+    },
+    {
+      "id": "runbook.G2.roles",
+      "ok": true,
+      "detail": "veto + decision role stated"
+    },
+    {
+      "id": "runbook.G2.criteria",
+      "ok": true,
+      "detail": "quantified rows=6"
+    },
+    {
+      "id": "runbook.G3.section",
+      "ok": true,
+      "detail": "### 5.3 G3"
+    },
+    {
+      "id": "runbook.G3.roles",
+      "ok": true,
+      "detail": "veto + decision role stated"
+    },
+    {
+      "id": "runbook.G3.criteria",
+      "ok": true,
+      "detail": "quantified rows=11"
+    },
+    {
+      "id": "runbook.rollback.ids",
+      "ok": true,
+      "detail": "R1-R7 present"
+    },
+    {
+      "id": "runbook.rollback.total",
+      "ok": true,
+      "detail": "rollback total 18 minutes stated"
+    },
+    {
+      "id": "runbook.templates",
+      "ok": true,
+      "detail": "templates A-D"
+    },
+    {
+      "id": "artifact.gantt.png",
+      "ok": true,
+      "detail": "exists=True bytes=149863"
+    },
+    {
+      "id": "artifact.pdf",
+      "ok": true,
+      "detail": "pages=13 contains_rollback=True contains_go=True"
+    },
+    {
+      "id": "artifact.checklist",
+      "ok": true,
+      "detail": "lines=20 expected=20 (header + 19)"
+    },
+    {
+      "id": "artifact.rehearsal",
+      "ok": true,
+      "detail": "ticks=38 actual_times=76"
+    }
+  ],
+  "result": "PASS"
+}
