@@ -3,5 +3,6 @@ __pycache__/
 .venv/
 evidence/*.log
 !evidence/rehearsal-run.log
+!evidence/t-anchor-check.log
 .env
 .DS_Store

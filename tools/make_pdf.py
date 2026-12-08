@@ -79,12 +79,15 @@ def parse_table(lines, styles):
             widths[index] = max(widths[index], min(28, display_width(cell)))
     total = 17.4 * cm
     minimum = 1.1 * cm
+    time_headers = ("计划时段", "实际时间", "计划时间", "实际开始", "实际结束")
+    time_columns = {index for index, cell in enumerate(rows[0]) if cell.strip() in time_headers}
     weights = [max(width, 3) for width in widths]
     raw = [total * weight / sum(weights) for weight in weights]
-    scaled = [max(minimum, value) for value in raw]
+    scaled = [max(1.75 * cm if index in time_columns else minimum, value) for index, value in enumerate(raw)]
     overflow = sum(scaled) - total
     if overflow > 0:
-        flexible = [index for index, value in enumerate(scaled) if value > minimum]
+        flexible = [index for index, value in enumerate(scaled)
+                    if value > (1.75 * cm if index in time_columns else minimum)]
         for index in flexible:
             scaled[index] -= overflow / len(flexible)
     data = []

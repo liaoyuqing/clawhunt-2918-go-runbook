@@ -14,11 +14,12 @@ window:
   business_open: "08:00"
   t_zero: "03:00"
 buffer:
-  start: "05:00"
-  end: "06:00"
+  start: "06:00"
+  end: "07:00"
   minutes: 60
   min_minutes: 60
-  from_action: "S12 路由切换完成（最后不可逆动作）"
+  placement: "after_window"
+  from_action: "窗口结束（S15 宣告完成，主流程用满 240 分钟）"
   rollback_estimate_minutes: 18
 phases:
   - id: P0
@@ -35,8 +36,8 @@ phases:
     end: "04:45"
   - id: P3
     name: 切流与观察
-    start: "04:50"
-    end: "05:50"
+    start: "05:00"
+    end: "06:00"
 steps:
   - id: S01
     anchor: "T-60"
@@ -161,8 +162,8 @@ steps:
     failure: "非幂等用例失败不重试，幂等读数类失败可重试 1 次；仍失败 → G2 判 No-Go 并进入回滚 R1（不再继续切流）"
   - id: S12
     anchor: "T+120"
-    start: "04:50"
-    end: "04:55"
+    start: "05:00"
+    end: "05:05"
     minutes: 5
     phase: P3
     role: "值班运维 SRE"
@@ -171,10 +172,12 @@ steps:
     success: "网关 100% 流量指向 prod；DNS 解析 2/2 探测点生效（TTL 60s）；经网关 /healthz 返回 prod 标签；旧路由保留一键回切开关"
     failure: "流量切换后错误率上升 → 2 分钟内执行 ops/gateway_cutover.py --to trial 回切并观察 10 分钟；回切失败即 R1 + 升级变更经理"
   - id: S13
-    anchor: "T+130"
-    start: "04:55"
-    end: "05:25"
+    anchor: "T+120"
+    start: "05:00"
+    end: "05:30"
     minutes: 30
+    parallel_with: ["S12"]
+    anchor_note: "观察窗与切流同一时刻开始，切流动作本身即观察起点"
     phase: P3
     role: "值班运维 SRE + 后端负责人"
     title: "观察期 30 分钟（采样与阈值比对）"
@@ -194,9 +197,11 @@ steps:
     failure: "撤销后出现 5xx → 重新开启维护页并回滚（R1）；公告发送失败 → 15 分钟内改用备用渠道补发，不阻塞技术收尾"
   - id: S15
     anchor: "T+180"
-    start: "05:40"
-    end: "05:50"
+    start: "05:50"
+    end: "06:00"
     minutes: 10
+    anchor_ref: "end"
+    anchor_note: "T+180 = 06:00 为宣告完成的时限，步骤占用 05:50-06:00"
     phase: P3
     role: "变更经理（+ 发布经理）"
     title: "宣布切换完成或触发回滚"
@@ -206,6 +211,7 @@ steps:
 decisions:
   - id: G1
     name: "迁移核对后"
+    after: "S08"
     at: "03:55"
     window: "03:55-04:00"
     owner: "数据库管理员 DBA"
@@ -223,6 +229,7 @@ decisions:
     action: "放行进入 S09 部署"
   - id: G2
     name: "冒烟之后"
+    after: "S11"
     at: "04:45"
     window: "04:45-04:50"
     owner: "测试负责人 QA"
@@ -240,8 +247,9 @@ decisions:
     action: "放行进入 S12 切流"
   - id: G3
     name: "观察期后"
-    at: "05:25"
-    window: "05:25-05:30"
+    after: "S13"
+    at: "05:30"
+    window: "05:30"
     owner: "变更经理"
     approver: "业务验收代表（共同签字）"
     veto: "变更经理一票否决"
@@ -258,7 +266,7 @@ decisions:
 rollback:
   trigger: "任一 Go/No-Go 判 No-Go、观察期阈值击穿、或出现 P1 告警 / 数据不一致 / 安全事件"
   estimate_minutes: 18
-  latest_trigger: "05:25（观察期结束时仍余 35 分钟，覆盖 18 分钟回滚用时）"
+  latest_trigger: "05:42（窗口结束前 18 分钟；窗口外缓冲 06:00-07:00 可覆盖最迟 06:42 的触发）"
   steps:
     - id: R1
       minutes: 3

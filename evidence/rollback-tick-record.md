@@ -6,6 +6,7 @@
 - 执行环境: 本地 docker compose（虚构演示数据，非生产）
 - Docker version 29.10.1, build c48360f
 - Docker Compose version v5.8.1
+- 说明: 演练为压缩时段，锚点标签按 Runbook 口径，实际墙钟时间见右列；生产计划时刻见 docs/timeline.yaml
 - 步骤前缀: S=切换步骤，G=决策点，R=回滚步骤
 
 | 步骤 | 锚点 | 计划时段 | 负责角色 | 实际开始 | 实际结束 | 耗时(秒) | 计划耗时(分) | 结果 | 证据 |

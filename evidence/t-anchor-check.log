@@ -1,0 +1,60 @@
+t_zero=03:00 window=02:00-06:00 steps=15
+OK   S01 anchor=T-60 ref=start clock=02:00 -> offset=-60 expected=-60
+OK   S02 anchor=T-50 ref=start clock=02:10 -> offset=-50 expected=-50
+OK   S03 anchor=T-40 ref=start clock=02:20 -> offset=-40 expected=-40
+OK   S04 anchor=T-30 ref=start clock=02:30 -> offset=-30 expected=-30
+OK   S05 anchor=T-20 ref=start clock=02:40 -> offset=-20 expected=-20
+OK   S06 anchor=T-0 ref=start clock=03:00 -> offset=+0 expected=+0
+OK   S07 anchor=T+10 ref=start clock=03:10 -> offset=+10 expected=+10
+OK   S08 anchor=T+40 ref=start clock=03:40 -> offset=+40 expected=+40
+OK   S09 anchor=T+60 ref=start clock=04:00 -> offset=+60 expected=+60
+OK   S10 anchor=T+80 ref=start clock=04:20 -> offset=+80 expected=+80
+OK   S11 anchor=T+90 ref=start clock=04:30 -> offset=+90 expected=+90
+OK   S12 anchor=T+120 ref=start clock=05:00 -> offset=+120 expected=+120
+OK   S13 anchor=T+120 ref=start clock=05:00 -> offset=+120 expected=+120
+OK   S14 anchor=T+150 ref=start clock=05:30 -> offset=+150 expected=+150
+OK   S15 anchor=T+180 ref=end clock=06:00 -> offset=+180 expected=+180
+OK   S13 parallel_with S12 same start/anchor (05:00/T+120)
+OK   RUNBOOK S01 anchor=T-60 02:00-02:10 vs yaml T-60 02:00-02:10
+OK   RUNBOOK S02 anchor=T-50 02:10-02:20 vs yaml T-50 02:10-02:20
+OK   RUNBOOK S03 anchor=T-40 02:20-02:30 vs yaml T-40 02:20-02:30
+OK   RUNBOOK S04 anchor=T-30 02:30-02:40 vs yaml T-30 02:30-02:40
+OK   RUNBOOK S05 anchor=T-20 02:40-02:50 vs yaml T-20 02:40-02:50
+OK   RUNBOOK S06 anchor=T-0 03:00-03:10 vs yaml T-0 03:00-03:10
+OK   RUNBOOK S07 anchor=T+10 03:10-03:35 vs yaml T+10 03:10-03:35
+OK   RUNBOOK S08 anchor=T+40 03:40-03:50 vs yaml T+40 03:40-03:50
+OK   RUNBOOK S09 anchor=T+60 04:00-04:20 vs yaml T+60 04:00-04:20
+OK   RUNBOOK S10 anchor=T+80 04:20-04:30 vs yaml T+80 04:20-04:30
+OK   RUNBOOK S11 anchor=T+90 04:30-04:45 vs yaml T+90 04:30-04:45
+OK   RUNBOOK S12 anchor=T+120 05:00-05:05 vs yaml T+120 05:00-05:05
+OK   RUNBOOK S13 anchor=T+120 05:00-05:30 vs yaml T+120 05:00-05:30
+OK   RUNBOOK S14 anchor=T+150 05:30-05:40 vs yaml T+150 05:30-05:40
+OK   RUNBOOK S15 anchor=T+180 05:50-06:00 vs yaml T+180 05:50-06:00
+OK   RUNBOOK step rows cover S01-S15 (found=15)
+OK   RUNBOOK milestone T-60 S01、S02、S03 02:00-02:30 vs yaml T-60 02:00-02:30
+OK   RUNBOOK milestone T-30 S04 02:30-02:40 vs yaml T-30 02:30-02:40
+OK   RUNBOOK milestone T+10 S07 03:10-03:35 vs yaml T+10 03:10-03:35
+OK   RUNBOOK milestone T+40 S08 03:40-03:50 vs yaml T+40 03:40-03:50
+OK   RUNBOOK milestone T+60 S09 04:00-04:20 vs yaml T+60 04:00-04:20
+OK   RUNBOOK milestone T+90 S11 04:30-04:45 vs yaml T+90 04:30-04:45
+OK   RUNBOOK milestone T+120 S12、S13 05:00-05:30 vs yaml T+120 05:00-05:30
+OK   RUNBOOK milestone T+150 S14 05:30-05:40 vs yaml T+150 05:30-05:40
+OK   RUNBOOK milestone T+180 S15 05:50-06:00 vs yaml T+180 05:50-06:00
+OK   gantt S01 start=02:00 minutes=10 vs yaml 02:00/10
+OK   gantt S02 start=02:10 minutes=10 vs yaml 02:10/10
+OK   gantt S03 start=02:20 minutes=10 vs yaml 02:20/10
+OK   gantt S04 start=02:30 minutes=10 vs yaml 02:30/10
+OK   gantt S05 start=02:40 minutes=10 vs yaml 02:40/10
+OK   gantt S06 start=03:00 minutes=10 vs yaml 03:00/10
+OK   gantt S07 start=03:10 minutes=25 vs yaml 03:10/25
+OK   gantt S08 start=03:40 minutes=10 vs yaml 03:40/10
+OK   gantt S09 start=04:00 minutes=20 vs yaml 04:00/20
+OK   gantt S10 start=04:20 minutes=10 vs yaml 04:20/10
+OK   gantt S11 start=04:30 minutes=15 vs yaml 04:30/15
+OK   gantt S12 start=05:00 minutes=5 vs yaml 05:00/5
+OK   gantt S13 start=05:00 minutes=30 vs yaml 05:00/30
+OK   gantt S14 start=05:30 minutes=10 vs yaml 05:30/10
+OK   gantt S15 start=05:50 minutes=10 vs yaml 05:50/10
+OK   gantt.mmd covers S01-S15 (found=15)
+OK   gantt buffer 06:00 60min
+checks=59 failed=0

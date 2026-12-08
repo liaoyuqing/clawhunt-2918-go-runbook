@@ -253,15 +253,15 @@ def happy_steps():
              "evidence/smoke-g2.json"),
         step("G2", "T+105", "04:45-04:50", 5, "变更经理 CM（否决人：QA）", "G2 冒烟与部署自检 Go/No-Go", [],
              "evidence/smoke-g2.json", verify=verdict("evidence/smoke-g2.json")),
-        step("S12", "T+110", "04:50-04:55", 5, "SRE（备岗：发布经理）", "网关权重切换到生产（100%）",
+        step("S12", "T+120", "05:00-05:05", 5, "SRE（备岗：发布经理）", "网关权重切换到生产（100%）",
              [("runner", ["ops/gateway_cutover.py", "--to", "prod", "--weight", "100", "--out", "evidence/cutover.json"])], "evidence/cutover.json"),
-        step("S13", "T+130", "04:55-05:25", 30, "SRE（备岗：后端）", "切换后观察（5xx/延迟/漏斗/告警）",
+        step("S13", "T+120", "05:00-05:30", 30, "SRE（备岗：后端）", "切换后观察（5xx/延迟/漏斗/告警，与切流同起点）",
              [("runner", ["scripts/observe.py", "--minutes", "0.5", "--interval", "2", "--out", "evidence/observe-g3.json"])], "evidence/observe-g3.json"),
-        step("G3", "T+145", "05:25-05:30", 5, "变更经理 CM（否决人：SRE）", "G3 观察期 Go/No-Go", [],
+        step("G3", "T+150", "05:30", 5, "变更经理 CM（否决人：SRE）", "G3 观察期 Go/No-Go", [],
              "evidence/observe-g3.json", verify=verdict("evidence/observe-g3.json")),
         step("S14", "T+150", "05:30-05:40", 10, "运营沟通（备岗：发布经理）", "关闭维护页 + 上线公告",
              [("runner", ["ops/maintenance.py", "--off", "--out", "evidence/maintenance-off.json"])], "evidence/maintenance-off.json"),
-        step("S15", "T+180", "05:40-05:50", 10, "发布经理（备岗：变更经理）", "宣布切换完成并归档",
+        step("S15", "T+180", "05:50-06:00", 10, "发布经理（备岗：变更经理）", "宣布切换完成并归档",
              [("record", ["happy"])], "evidence/switch-record-happy.json"),
     ]
 
@@ -511,6 +511,7 @@ DEVIATION = [
     "- 观察期压缩：演练中 S13 以 30 秒采样（--minutes 0.5）代表生产 30 分钟观察窗，判据口径不变。",
     "- 数据量差异：演练库为 7 张表的小样本（生产规模千分之一），迁移与核对耗时按分钟级压缩。",
     "- 时钟压缩：生产窗口 T-60 至 T+180 共 240 分钟；演练每步只记录真实执行秒数，计划时段列仍按生产时刻标注。",
+    "- 锚点口径：表中锚点与计划时段按 Runbook 计划时刻标注（S12 与 S13 同为 T+120 并行，S15 的 T+180 为完成时限），实际墙钟时间见相邻列，不改写演练真实时钟。",
     "- 演练不包含 DNS 解析生效等待与真实 CDN 刷新，网关权重切换为等价动作。",
     "- 演练使用本地 docker compose（db 为 PG16 + pgvector），生产使用托管数据库与滚动发布。",
 ]

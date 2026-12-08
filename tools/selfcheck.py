@@ -43,6 +43,7 @@ def check_timeline(doc: dict) -> list:
     collect(results, "steps.count", len(steps) >= 13, f"count={len(steps)}")
     phase_ids = {p["id"] for p in doc.get("phases", [])}
     previous_end = start
+    previous_id = None
     for step in steps:
         sid = step["id"]
         s_start, s_end = parse_hm(step["start"]), parse_hm(step["end"])
@@ -50,9 +51,12 @@ def check_timeline(doc: dict) -> list:
         collect(results, f"{sid}.fields", all(str(step.get(k, "")).strip() for k in ("role", "command", "success", "failure")),
                 "role/command/success/failure all present")
         collect(results, f"{sid}.inside_window", start <= s_start < s_end <= end, f"{step['start']}-{step['end']}")
-        collect(results, f"{sid}.order", s_start >= previous_end, f"start={step['start']} previous_end={previous_end}")
+        parallel = set(step.get("parallel_with") or [])
+        ordered = s_start >= previous_end or (previous_id is not None and previous_id in parallel)
+        collect(results, f"{sid}.order", ordered, f"start={step['start']} previous_end={previous_end} parallel_with={sorted(parallel)}")
         collect(results, f"{sid}.phase", step.get("phase") in phase_ids, f"phase={step.get('phase')}")
         previous_end = s_end
+        previous_id = sid
 
     decisions = doc["decisions"]
     collect(results, "decisions.count", len(decisions) == 3 and [d["id"] for d in decisions] == ["G1", "G2", "G3"],
@@ -79,7 +83,8 @@ def check_timeline(doc: dict) -> list:
     buffer = doc["buffer"]
     b_start, b_end = parse_hm(buffer["start"]), parse_hm(buffer["end"])
     collect(results, "buffer.minutes", buffer["minutes"] >= 60 and b_end - b_start >= 60, f"{buffer['start']}-{buffer['end']} = {b_end - b_start}min declared={buffer['minutes']}")
-    collect(results, "buffer.inside_window", b_end == end and start < b_start < end, f"buffer_end={buffer['end']} window_end={window['end']}")
+    collect(results, "buffer.after_window", b_start == end and b_end - b_start == buffer["minutes"] and buffer["minutes"] >= 60,
+            f"buffer={buffer['start']}-{buffer['end']} window_end={window['end']} placement={buffer.get('placement')}")
     return results
 
 
